@@ -7,15 +7,15 @@
 .zoomtools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.zoomtools output{min-width:4ch;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}.planview{position:relative;overflow:hidden;touch-action:none}.planview canvas{transform-origin:0 0}.planview[data-pan=true] canvas{cursor:grab}.planview[data-moving=true] canvas{cursor:grabbing}.zoomhelp{font-size:12px}
 @media(pointer:coarse){.zoomtools button{min-height:38px}}
 #rimmini{width:58px;height:58px;flex:none}.rimoptions{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;flex:1;min-width:0}.rimoptions label{display:flex;gap:5px;align-items:center}.rimoptions select{max-width:100%;min-height:34px}.rimoptions small{width:100%}#rimstyle{width:min(45vw,240px)}
-</style></head><body>
-<header><div><div class="eye">SU7 MAX / 贴膜设计室</div><h1>阿言做给小莫的 DIY 小工具</h1></div><div class="head-tools"><button id="demo">载入试贴样例</button><button id="open">导入项目</button><button class="primary" id="save">保存项目</button></div></header>
+.printjump{display:inline-flex;align-items:center;min-height:43px;padding:8px 13px;border:1px solid var(--lime);border-radius:9px;text-decoration:none;background:var(--lime);color:#202613;font-weight:700} #print-cut{scroll-margin-top:12px}</style></head><body>
+<header><div><div class="eye">SU7 MAX / 贴膜设计室</div><h1>阿言做给小莫的 DIY 小工具</h1></div><div class="head-tools"><a class="primary printjump" href="#print-cut">打印／裁切贴纸</a><button id="demo">载入试贴样例</button><button id="open">导入项目</button><button class="primary" id="save">保存项目</button></div></header>
 <main><div>
-<div class="box"><div class="toolbar"><strong>3D 车身预览</strong><span class="muted">全程高清 · 原模型轮胎纹理</span><span class="badge" id="lightingtag" style="margin-left:auto">白棚</span></div><div class="toolbar" id="dragcontrols"><select id="model" aria-label="第一代车型"><option value="pro">第一代 SU7 Pro</option><option value="max">第一代 SU7 Max</option></select><button class="primary" id="stickmode" aria-pressed="true">拖贴模式</button><button id="orbitmode" aria-pressed="false">旋转模式</button><button id="upload3d">选图贴到车身</button></div><div class="toolbar" id="wingcontrols"><label><input type="checkbox" id="wingenabled"> 装有电动尾翼</label><button id="wingraise">升起尾翼</button><button id="wingpick">单独贴尾翼</button></div><div class="toolbar" id="rimtools"><canvas id="rimmini" width="120" height="120" aria-label="所选轮毂正面示意" role="img"></canvas><div class="rimoptions"><label>轮毂款式 <select id="rimstyle" aria-label="轮毂款式"></select></label><label>轮毂颜色 <input type="color" class="swatch" id="rimcolor" value="#b1bac4" aria-label="轮毂自定义颜色"></label><select id="rimpreset" aria-label="轮毂颜色预设"><option value="stock">款式默认色</option><option value="#b1bac4">原银</option><option value="#505964">枪灰</option><option value="#31353b">曜石黑</option><option value="#a07645">古铜</option><option value="#e4e4e0">珍珠白</option><option value="#776751">钛金</option><option value="">自定义色</option></select><small id="rimspec" class="zoomhelp"></small></div></div><div class="toolbar" id="lighttools"><strong>灯光</strong><select aria-label="灯光场景" id="lightmode"><option value="studio">白棚</option><option value="day">正午日光</option><option value="warm">暖色夕阳</option><option value="night">夜景</option></select><label>亮度 <input id="brightness" aria-label="灯光亮度" type="range" min="40" max="165" value="100"> <output for="brightness" id="brightnessvalue">100%</output></label></div><div class="toolbar"><div class="zoomtools" role="group" aria-label="3D缩放"><button id="zout" aria-label="3D缩小">−</button><output id="zvalue">100%</output><button id="zin" aria-label="3D放大">＋</button><button id="zreset" aria-label="3D还原缩放">还原</button></div><span class="muted zoomhelp">手机双指缩放 · 电脑滚轮缩放</span></div><div class="stage"><canvas id="three" aria-label="SU7 三维预览"></canvas><span class="state" id="modelstate">第一代 SU7 Pro · 外观参考</span><span class="hint" id="glhint">加载细节模型中，平面编辑可先用。</span></div><div class="toolbar" id="cams"><button data-cam="3d" aria-pressed="true">斜前</button><button data-cam="left">左侧</button><button data-cam="right">右侧</button><button data-cam="top">俯视</button><button data-cam="front">车头</button><button data-cam="rear">车尾</button><button id="shot">保存 3D 截图</button></div></div>
+<div class="box"><div class="toolbar"><strong>3D 车身预览</strong><span class="muted">全程高清 · 原模型轮胎纹理</span><span class="badge" id="lightingtag" style="margin-left:auto">白棚</span></div><div class="toolbar" id="dragcontrols"><select id="model" aria-label="第一代车型"><option value="pro">第一代 SU7 Pro</option><option value="max">第一代 SU7 Max</option></select><button class="primary" id="stickmode" aria-pressed="true">拖贴模式</button><button id="orbitmode" aria-pressed="false">旋转模式</button><button id="upload3d">选图贴到车身</button></div><div class="toolbar" id="wingcontrols"><label><input type="checkbox" id="wingenabled"> 装有电动尾翼</label><button id="wingraise">升起尾翼</button><button id="wingpick">单独贴尾翼</button></div><div class="toolbar" id="rimtools"><canvas id="rimmini" width="120" height="120" aria-label="所选轮毂正面示意" role="img"></canvas><div class="rimoptions"><label>轮毂款式 <select id="rimstyle" aria-label="轮毂款式"></select></label><label>整只轮毂颜色 <input type="color" class="swatch" id="rimcolor" value="#b1bac4" aria-label="轮毂自定义颜色"></label><select id="rimpreset" aria-label="轮毂颜色预设"><option value="stock">款式默认色</option><option value="#b1bac4">原银</option><option value="#505964">枪灰</option><option value="#31353b">曜石黑</option><option value="#a07645">古铜</option><option value="#e4e4e0">珍珠白</option><option value="#776751">钛金</option><option value="">自定义色</option></select><small id="rimspec" class="zoomhelp"></small><small class="zoomhelp">改色覆盖轮圈和辐条，不改中心标、轮胎或刹车。<a target="_blank" rel="noreferrer" href="https://www.xiaomiev.com/su7">新一代官方图</a> · <a target="_blank" rel="noreferrer" href="https://www.12365auto.com/news/20240328/524582.shtml">首代发布图</a></small></div></div><div class="toolbar" id="lighttools"><strong>灯光</strong><select aria-label="灯光场景" id="lightmode"><option value="studio">白棚</option><option value="day">正午日光</option><option value="warm">暖色夕阳</option><option value="night">夜景</option></select><label>亮度 <input id="brightness" aria-label="灯光亮度" type="range" min="40" max="165" value="100"> <output for="brightness" id="brightnessvalue">100%</output></label></div><div class="toolbar"><div class="zoomtools" role="group" aria-label="3D缩放"><button id="zout" aria-label="3D缩小">−</button><output id="zvalue">100%</output><button id="zin" aria-label="3D放大">＋</button><button id="zreset" aria-label="3D还原缩放">还原</button></div><span class="muted zoomhelp">手机双指缩放 · 电脑滚轮缩放</span></div><div class="stage"><canvas id="three" aria-label="SU7 三维预览"></canvas><span class="state" id="modelstate">第一代 SU7 Pro · 外观参考</span><span class="hint" id="glhint">加载细节模型中，平面编辑可先用。</span></div><div class="toolbar" id="cams"><button data-cam="3d" aria-pressed="true">斜前</button><button data-cam="left">左侧</button><button data-cam="right">右侧</button><button data-cam="top">俯视</button><button data-cam="front">车头</button><button data-cam="rear">车尾</button><button id="shot">保存 3D 截图</button></div></div>
 <div class="box" style="margin-top:12px"><div class="toolbar"><strong>高清平面编辑</strong><span class="muted" id="planstatus">细节视图加载中</span></div><div id="faces" class="toolbar"></div><div class="toolbar"><label><input type="checkbox" id="snap"> 拖动吸附到 10 mm</label><button id="center">定位到车面中线</button><span class="muted">方向键微调 1 mm · Shift＋方向键 10 mm</span></div><div class="toolbar"><div class="zoomtools" role="group" aria-label="平面缩放"><button id="pzout" aria-label="平面缩小">−</button><output id="pzvalue">100%</output><button id="pzin" aria-label="平面放大">＋</button><button id="pzreset" aria-label="平面还原缩放">还原</button></div><button id="ppan" aria-pressed="false" disabled>移动视图</button><span class="muted zoomhelp">双指缩放 / 平移 · Ctrl + 滚轮缩放</span></div><div class="planbox"><div class="planview" id="planview"><canvas id="plan" aria-label="高清正投影贴纸编辑"></canvas></div></div></div>
 </div><aside>
 <div class="box pad"><span class="tag">01 / ASSETS</span><h2>图层和车漆</h2><div class="chips"><button class="primary" id="upload">上传贴图</button><input class="swatch" id="paint" type="color" value="#6b9eb6" aria-label="车漆颜色"><button id="duplicate">复制</button><button id="mirror">镜像到另一侧</button></div><div class="list" id="layers"></div><div class="chips" style="margin-top:8px"><button id="cut">抠除纯色底</button><label>强度 <input id="cutlevel" type="range" min="5" max="130" value="42" aria-label="抠图强度"></label><button id="uncut">恢复原图</button></div><p class="note">适用于白底、纯色底。从图片边缘去底；复杂背景建议用透明 PNG。</p><div class="chips" style="margin-top:8px"><button id="up">置前一层</button><button id="down">置后一层</button><button id="remove">删除</button></div><div class="status" role="status" id="status">支持 PNG、JPG、WebP。建议用透明 PNG。</div></div>
 <div class="box pad" id="properties"><span class="tag">02 / CALIBRATE</span><h2>贴纸精确设置</h2><div class="field"><label>名称<input id="lname" maxlength="48"></label><label>车身面<select id="lside"></select></label><label>中心 X（mm）<input id="lx" type="number" step="1"></label><label>中心 Y（mm）<input id="ly" type="number" step="1"></label><label>宽度（mm）<input id="lw" type="number" min="1" max="10000" step="1"></label><label>高度（mm）<input id="lh" type="number" min="1" max="10000" step="1"></label><label>顺时针（°）<input id="lrotation" type="number" step="1"></label><label>不透明度（%）<input id="lopacity" type="number" min="5" max="100" step="1"></label></div><div class="check"><label><input type="checkbox" id="ratio" checked>锁比例</label><label><input type="checkbox" id="lflip">左右翻转</label><label><input type="checkbox" id="llocked">锁定位置</label><label><input type="checkbox" id="lvisible">显示</label></div><div class="muted" id="dpi" style="font-size:12px;margin-bottom:6px"></div><div class="note" id="warning">选择一个图层即可编辑。X/Y 是该视图左上角起算的中心坐标。</div></div>
-<div class="box pad"><span class="tag">03 / OUTPUT</span><h2>图纸、分布与打印</h2><label>尾翼实测 <input id="wingwidth" aria-label="尾翼实测宽度 mm" type="number" min="300" max="1900" step="1" placeholder="宽 mm"><input id="wingdepth" aria-label="尾翼实测前后深度 mm" type="number" min="45" max="600" step="1" placeholder="深 mm"></label><p class="note">未输入实测值时，尾翼尺寸只用于预览；不能作为裁膜模板。</p><div class="export"><button class="primary" id="pack">一键打印：定位图＋全部贴纸</button><button id="overview">A4 五视图＋分布表</button><button id="download">五视图 PNG</button><button id="tile" class="primary">所选贴纸 1:1 拼接</button><button id="sticker">所选贴纸 SVG</button><button id="csv">贴纸分布 CSV</button><button id="manual">打印说明</button></div><p class="note">1:1 指贴纸尺寸。高细节车身用于效果模拟；图纸定位和模拟尾翼不可直接作为整片包膜裁切线。</p><details><summary class="spec">车型尺寸与实测覆盖</summary><div class="field" style="margin-top:8px"><label>车长 mm<input id="dlength" type="number" min="2000" max="8000"></label><label>车宽 mm<input id="dwidth" type="number" min="1000" max="3000"></label><label>车高 mm<input id="dheight" type="number" min="800" max="3000"></label><label>轴距 mm<input id="dwheelbase" type="number" min="1400" max="6000"></label></div><p><a href="https://s1.xiaomiev.com/activity-outer-assets/0328/env/SU7%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE%E8%A1%A8328.pdf#page=1" target="_blank" rel="noreferrer">小米首代 SU7 参数配置表</a></p></details></div>
+<div class="box pad" id="print-cut"><span class="tag">03 / PRINT &amp; CUT</span><h2>打印出来直接贴</h2><p class="note">上传图案 → 在「贴纸精确设置」填实测宽高 → 先用普通纸按 100% 打样并量校准线，再换和打印机兼容的背胶；实车用可移除车贴膜。透明 PNG 可沿图案手剪。</p><div class="export"><button class="primary" id="tile">打印选中贴纸 · 原大 1:1</button><button id="printsample">先打一张 100 × 30 mm 样张</button><button id="sticker">原大透明 SVG（给印店）</button></div><h3>贴膜平面图 · 实测裁料</h3><p class="note">填入该处实测宽高，可直接打矩形或补充多边形坐标，沿虚线裁切；不是自动生成的原厂面板轮廓。曲面和异形整片先用纸贴车描线核对。</p><div class="field"><label>部位<select id="cutpart"><option>自定义平面</option><option>前车门</option><option>后车门</option><option>前机盖</option><option>车顶</option><option>尾翼</option></select></label><label>实测宽 mm<input id="cutw" type="number" min="5" max="5000" step="0.1"></label><label>实测高 mm<input id="cuth" type="number" min="5" max="5000" step="0.1"></label></div><details><summary class="spec">实测异形轮廓（可选）</summary><p class="note">从平面左上角开始量，以毫米为单位。沿边缘顺序每行填一组 X,Y；不重复填起点。留空使用矩形。</p><textarea id="cutpoints" aria-label="实测异形轮廓坐标" rows="5" maxlength="2048" placeholder="0,0&#10;160,0&#10;180,60&#10;0,60" style="width:100%"></textarea></details><p><label><input type="checkbox" id="cutart"> 同时打印选中图案（居中，不改尺寸）</label></p><button class="primary" id="printpanel">打印实测裁膜图 · 原大 1:1</button><h3>车身定位图 · 不是裁切线</h3><label>尾翼实测 <input id="wingwidth" aria-label="尾翼实测宽度 mm" type="number" min="300" max="1900" step="1" placeholder="宽 mm"><input id="wingdepth" aria-label="尾翼实测前后深度 mm" type="number" min="45" max="600" step="1" placeholder="深 mm"></label><p class="note">未输入实测值时，尾翼尺寸只用于预览；不能作为裁膜模板。</p><div class="export"><button class="primary" id="pack">一键打印：定位图＋全部贴纸</button><button id="overview">A4 五视图＋分布表</button><button id="download">五视图 PNG</button><button id="csv">贴纸分布 CSV</button><button id="manual">打印说明</button></div><p class="note">1:1 指贴纸尺寸。高细节车身用于效果模拟；图纸定位和模拟尾翼不可直接作为整片包膜裁切线。</p><details><summary class="spec">车型尺寸与实测覆盖</summary><div class="field" style="margin-top:8px"><label>车长 mm<input id="dlength" type="number" min="2000" max="8000"></label><label>车宽 mm<input id="dwidth" type="number" min="1000" max="3000"></label><label>车高 mm<input id="dheight" type="number" min="800" max="3000"></label><label>轴距 mm<input id="dwheelbase" type="number" min="1400" max="6000"></label></div><p><a href="https://s1.xiaomiev.com/activity-outer-assets/0328/env/SU7%E5%8F%82%E6%95%B0%E9%85%8D%E7%BD%AE%E8%A1%A8328.pdf#page=1" target="_blank" rel="noreferrer">小米首代 SU7 参数配置表</a></p></details></div>
 </aside></main><footer>本地运行 · 图片不上传 · 不是小米官方工具。贴膜前请用实车模板或量尺复核轮拱、门缝、充电口、感应器和曲面放样；不要覆盖灯具、车牌、玻璃或传感器。<br>细节车身：“SU7”，<a href="https://sketchfab.com/s1657270997" target="_blank" rel="noreferrer">s1657270997</a>，<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noreferrer">CC BY 4.0</a>。<a href="https://sketchfab.com/3d-models/su7-7296a91633d74c6eb113010e2ed75eda" target="_blank" rel="noreferrer">原始模型</a> · <a href="https://github.com/rucsocial/su7-anatomy-studio" target="_blank" rel="noreferrer">预处理来源</a>。本工具按外部规格做坐标校准并增加贴膜和独立尾翼模拟件，非原厂工程模型。</footer>
 <input id="file" type="file" accept="image/png,image/jpeg,image/webp" multiple hidden><input id="project" type="file" accept=".json,application/json" hidden>
 <script>(()=>{var hm=Object.defineProperty;var um=(r,e)=>{for(var t in e)hm(r,t,{get:e[t],enumerable:!0})};var vu={};um(vu,{ACESFilmicToneMapping:()=>lp,AddEquation:()=>ui,AddOperation:()=>rp,AdditiveAnimationBlendMode:()=>lu,AdditiveBlending:()=>al,AgXToneMapping:()=>up,AlphaFormat:()=>mp,AlwaysCompare:()=>Np,AlwaysDepth:()=>jf,AlwaysStencilFunc:()=>Bl,AmbientLight:()=>ec,AnimationAction:()=>hc,AnimationClip:()=>ii,AnimationLoader:()=>mh,AnimationMixer:()=>Ph,AnimationObjectGroup:()=>Ch,AnimationUtils:()=>Nv,ArcCurve:()=>Sa,ArrayCamera:()=>pa,ArrowHelper:()=>jh,AttachedBindMode:()=>dl,Audio:()=>cc,AudioAnalyser:()=>wh,AudioContext:()=>eo,AudioListener:()=>Eh,AudioLoader:()=>bh,AxesHelper:()=>Qh,BackSide:()=>Dt,BasicDepthPacking:()=>Ap,BasicShadowMap:()=>gm,BatchedMesh:()=>Ma,Bone:()=>Ji,BooleanKeyframeTrack:()=>ti,Box2:()=>zh,Box3:()=>Et,Box3Helper:()=>Jh,BoxGeometry:()=>jn,BoxHelper:()=>Kh,BufferAttribute:()=>Ke,BufferGeometry:()=>De,BufferGeometryLoader:()=>oc,ByteType:()=>fp,Cache:()=>Wn,Camera:()=>Os,CameraHelper:()=>Zh,CanvasTexture:()=>hh,CapsuleGeometry:()=>Ra,CatmullRomCurve3:()=>ba,CineonToneMapping:()=>cp,CircleGeometry:()=>Ca,ClampToEdgeWrapping:()=>It,Clock:()=>ac,Color:()=>ce,ColorKeyframeTrack:()=>Kr,ColorManagement:()=>je,CompressedArrayTexture:()=>ch,CompressedCubeTexture:()=>lh,CompressedTexture:()=>Gs,CompressedTextureLoader:()=>gh,ConeGeometry:()=>Pa,ConstantAlphaFactor:()=>Kf,ConstantColorFactor:()=>Yf,CubeCamera:()=>da,CubeReflectionMapping:()=>Jn,CubeRefractionMapping:()=>mi,CubeTexture:()=>Zi,CubeTextureLoader:()=>_h,CubeUVReflectionMapping:()=>Zs,CubicBezierCurve:()=>Fr,CubicBezierCurve3:()=>Aa,CubicInterpolant:()=>Ja,CullFaceBack:()=>ol,CullFaceFront:()=>Nf,CullFaceFrontBack:()=>mm,CullFaceNone:()=>If,Curve:()=>nn,CurvePath:()=>wa,CustomBlending:()=>Df,CustomToneMapping:()=>hp,CylinderGeometry:()=>Xs,Cylindrical:()=>Bh,Data3DTexture:()=>wr,DataArrayTexture:()=>Ns,DataTexture:()=>Zn,DataTextureLoader:()=>xh,DataUtils:()=>yg,DecrementStencilOp:()=>Em,DecrementWrapStencilOp:()=>wm,DefaultLoadingManager:()=>jp,DepthFormat:()=>fi,DepthStencilFormat:()=>qi,DepthTexture:()=>Nr,DetachedBindMode:()=>dp,DirectionalLight:()=>Ys,DirectionalLightHelper:()=>Yh,DiscreteInterpolant:()=>$a,DisplayP3ColorSpace:()=>pc,DodecahedronGeometry:()=>La,DoubleSide:()=>an,DstAlphaFactor:()=>Vf,DstColorFactor:()=>Wf,DynamicCopyUsage:()=>Vm,DynamicDrawUsage:()=>Om,DynamicReadUsage:()=>zm,EdgesGeometry:()=>Ia,EllipseCurve:()=>Ws,EqualCompare:()=>Cp,EqualDepth:()=>ep,EqualStencilFunc:()=>Lm,EquirectangularReflectionMapping:()=>xr,EquirectangularRefractionMapping:()=>yr,Euler:()=>Rr,EventDispatcher:()=>vn,ExtrudeGeometry:()=>Na,FileLoader:()=>Kt,Float16BufferAttribute:()=>Kl,Float32BufferAttribute:()=>xe,Float64BufferAttribute:()=>Jl,FloatType:()=>gn,Fog:()=>xa,FogExp2:()=>_a,FramebufferTexture:()=>ah,FrontSide:()=>xn,Frustum:()=>Ki,GLBufferAttribute:()=>Uh,GLSL1:()=>Wm,GLSL3:()=>zl,GreaterCompare:()=>Pp,GreaterDepth:()=>np,GreaterEqualCompare:()=>Ip,GreaterEqualDepth:()=>tp,GreaterEqualStencilFunc:()=>Dm,GreaterStencilFunc:()=>Nm,GridHelper:()=>Xh,Group:()=>cn,HalfFloatType:()=>Ps,HemisphereLight:()=>Qa,HemisphereLightHelper:()=>Wh,IcosahedronGeometry:()=>Ua,ImageBitmapLoader:()=>Qr,ImageLoader:()=>es,ImageUtils:()=>Tr,IncrementStencilOp:()=>Am,IncrementWrapStencilOp:()=>Tm,InstancedBufferAttribute:()=>Mn,InstancedBufferGeometry:()=>rc,InstancedInterleavedBuffer:()=>Nh,InstancedMesh:()=>ks,Int16BufferAttribute:()=>Yl,Int32BufferAttribute:()=>Zl,Int8BufferAttribute:()=>Wl,IntType:()=>nu,InterleavedBuffer:()=>Qn,InterleavedBufferAttribute:()=>Cn,Interpolant:()=>ei,InterpolateDiscrete:()=>Yi,InterpolateLinear:()=>gi,InterpolateSmooth:()=>oa,InvertStencilOp:()=>Rm,KeepStencilOp:()=>Oi,KeyframeTrack:()=>sn,LOD:()=>va,LatheGeometry:()=>Vr,Layers:()=>Us,LessCompare:()=>Rp,LessDepth:()=>Qf,LessEqualCompare:()=>du,LessEqualDepth:()=>_r,LessEqualStencilFunc:()=>Im,LessStencilFunc:()=>Pm,Light:()=>In,LightProbe:()=>ic,Line:()=>hn,Line3:()=>kh,LineBasicMaterial:()=>Rt,LineCurve:()=>Br,LineCurve3:()=>Ea,LineDashedMaterial:()=>Ka,LineLoop:()=>Hs,LineSegments:()=>Yt,LinearDisplayP3ColorSpace:()=>so,LinearEncoding:()=>uu,LinearFilter:()=>ct,LinearInterpolant:()=>Zr,LinearMipMapLinearFilter:()=>Mm,LinearMipMapNearestFilter:()=>vm,LinearMipmapLinearFilter:()=>yn,LinearMipmapNearestFilter:()=>no,LinearSRGBColorSpace:()=>bt,LinearToneMapping:()=>op,LinearTransfer:()=>Mr,Loader:()=>Ut,LoaderUtils:()=>An,LoadingManager:()=>Jr,LoopOnce:()=>Mp,LoopPingPong:()=>bp,LoopRepeat:()=>Sp,LuminanceAlphaFormat:()=>_p,LuminanceFormat:()=>gp,MOUSE:()=>fm,Material:()=>_t,MaterialLoader:()=>sc,MathUtils:()=>pu,Matrix3:()=>Ge,Matrix4:()=>Te,MaxEquation:()=>ul,Mesh:()=>Ze,MeshBasicMaterial:()=>Nt,MeshDepthMaterial:()=>Ur,MeshDistanceMaterial:()=>Dr,MeshLambertMaterial:()=>Ya,MeshMatcapMaterial:()=>Za,MeshNormalMaterial:()=>qa,MeshPhongMaterial:()=>Wa,MeshPhysicalMaterial:()=>Zt,MeshStandardMaterial:()=>Sn,MeshToonMaterial:()=>Xa,MinEquation:()=>hl,MirroredRepeatWrapping:()=>Xi,MixOperation:()=>sp,MultiplyBlending:()=>ll,MultiplyOperation:()=>to,NearestFilter:()=>ht,NearestMipMapLinearFilter:()=>ym,NearestMipMapNearestFilter:()=>xm,NearestMipmapLinearFilter:()=>Gi,NearestMipmapNearestFilter:()=>Cs,NeverCompare:()=>wp,NeverDepth:()=>$f,NeverStencilFunc:()=>Cm,NoBlending:()=>Xn,NoColorSpace:()=>Qt,NoToneMapping:()=>qn,NormalAnimationBlendMode:()=>fc,NormalBlending:()=>Vi,NotEqualCompare:()=>Lp,NotEqualDepth:()=>ip,NotEqualStencilFunc:()=>Um,NumberKeyframeTrack:()=>Pn,Object3D:()=>$e,ObjectLoader:()=>Sh,ObjectSpaceNormalMap:()=>Tp,OctahedronGeometry:()=>qr,OneFactor:()=>zf,OneMinusConstantAlphaFactor:()=>Jf,OneMinusConstantColorFactor:()=>Zf,OneMinusDstAlphaFactor:()=>Gf,OneMinusDstColorFactor:()=>Xf,OneMinusSrcAlphaFactor:()=>ca,OneMinusSrcColorFactor:()=>Hf,OrthographicCamera:()=>xi,P3Primaries:()=>br,PCFShadowMap:()=>tu,PCFSoftShadowMap:()=>Uf,PMREMGenerator:()=>Ir,Path:()=>ji,PerspectiveCamera:()=>vt,Plane:()=>wn,PlaneGeometry:()=>Lr,PlaneHelper:()=>$h,PointLight:()=>vi,PointLightHelper:()=>Gh,Points:()=>Vs,PointsMaterial:()=>$i,PolarGridHelper:()=>qh,PolyhedronGeometry:()=>yi,PositionalAudio:()=>Th,PropertyBinding:()=>et,PropertyMixer:()=>lc,QuadraticBezierCurve:()=>zr,QuadraticBezierCurve3:()=>kr,Quaternion:()=>At,QuaternionKeyframeTrack:()=>bn,QuaternionLinearInterpolant:()=>ja,RED_GREEN_RGTC2_Format:()=>Ol,RED_RGTC1_Format:()=>vp,REVISION:()=>dm,RGBADepthPacking:()=>Ep,RGBAFormat:()=>Xt,RGBAIntegerFormat:()=>au,RGBA_ASTC_10x10_Format:()=>Pl,RGBA_ASTC_10x5_Format:()=>wl,RGBA_ASTC_10x6_Format:()=>Rl,RGBA_ASTC_10x8_Format:()=>Cl,RGBA_ASTC_12x10_Format:()=>Ll,RGBA_ASTC_12x12_Format:()=>Il,RGBA_ASTC_4x4_Format:()=>yl,RGBA_ASTC_5x4_Format:()=>vl,RGBA_ASTC_5x5_Format:()=>Ml,RGBA_ASTC_6x5_Format:()=>Sl,RGBA_ASTC_6x6_Format:()=>bl,RGBA_ASTC_8x5_Format:()=>Al,RGBA_ASTC_8x6_Format:()=>El,RGBA_ASTC_8x8_Format:()=>Tl,RGBA_BPTC_Format:()=>ra,RGBA_ETC2_EAC_Format:()=>xl,RGBA_PVRTC_2BPPV1_Format:()=>gl,RGBA_PVRTC_4BPPV1_Format:()=>ml,RGBA_S3TC_DXT1_Format:()=>na,RGBA_S3TC_DXT3_Format:()=>ia,RGBA_S3TC_DXT5_Format:()=>sa,RGB_BPTC_SIGNED_Format:()=>Nl,RGB_BPTC_UNSIGNED_Format:()=>Ul,RGB_ETC1_Format:()=>cu,RGB_ETC2_Format:()=>_l,RGB_PVRTC_2BPPV1_Format:()=>pl,RGB_PVRTC_4BPPV1_Format:()=>fl,RGB_S3TC_DXT1_Format:()=>ta,RGFormat:()=>yp,RGIntegerFormat:()=>ou,RawShaderMaterial:()=>Ga,Ray:()=>_i,Raycaster:()=>Dh,Rec709Primaries:()=>Sr,RectAreaLight:()=>tc,RedFormat:()=>xp,RedIntegerFormat:()=>ru,ReinhardToneMapping:()=>ap,RenderTarget:()=>ua,RepeatWrapping:()=>$n,ReplaceStencilOp:()=>bm,ReverseSubtractEquation:()=>Ff,RingGeometry:()=>Da,SIGNED_RED_GREEN_RGTC2_Format:()=>Fl,SIGNED_RED_RGTC1_Format:()=>Dl,SRGBColorSpace:()=>at,SRGBTransfer:()=>ot,Scene:()=>Fs,ShaderChunk:()=>ke,ShaderLib:()=>mn,ShaderMaterial:()=>ln,ShadowMaterial:()=>Va,Shape:()=>Kn,ShapeGeometry:()=>Oa,ShapePath:()=>eu,ShapeUtils:()=>Rn,ShortType:()=>pp,Skeleton:()=>zs,SkeletonHelper:()=>Vh,SkinnedMesh:()=>Bs,Source:()=>Vn,Sphere:()=>St,SphereGeometry:()=>Yr,Spherical:()=>Fh,SphericalHarmonics3:()=>nc,SplineCurve:()=>Hr,SpotLight:()=>qs,SpotLightHelper:()=>Hh,Sprite:()=>ya,SpriteMaterial:()=>Or,SrcAlphaFactor:()=>aa,SrcAlphaSaturateFactor:()=>qf,SrcColorFactor:()=>kf,StaticCopyUsage:()=>Hm,StaticDrawUsage:()=>Ar,StaticReadUsage:()=>Bm,StereoCamera:()=>Ah,StreamCopyUsage:()=>Gm,StreamDrawUsage:()=>Fm,StreamReadUsage:()=>km,StringKeyframeTrack:()=>ni,SubtractEquation:()=>Of,SubtractiveBlending:()=>cl,TOUCH:()=>pm,TangentSpaceNormalMap:()=>Mi,TetrahedronGeometry:()=>Fa,Texture:()=>gt,TextureLoader:()=>$r,TorusGeometry:()=>Ba,TorusKnotGeometry:()=>za,Triangle:()=>Gn,TriangleFanDrawMode:()=>Ks,TriangleStripDrawMode:()=>io,TrianglesDrawMode:()=>hu,TubeGeometry:()=>ka,TwoPassDoubleSide:()=>_m,UVMapping:()=>uc,Uint16BufferAttribute:()=>Cr,Uint32BufferAttribute:()=>Pr,Uint8BufferAttribute:()=>Xl,Uint8ClampedBufferAttribute:()=>ql,Uniform:()=>Lh,UniformsGroup:()=>Ih,UniformsLib:()=>oe,UniformsUtils:()=>Bp,UnsignedByteType:()=>Yn,UnsignedInt248Type:()=>di,UnsignedIntType:()=>Hn,UnsignedShort4444Type:()=>iu,UnsignedShort5551Type:()=>su,UnsignedShortType:()=>dc,VSMShadowMap:()=>Tn,Vector2:()=>Y,Vector3:()=>R,Vector4:()=>nt,VectorKeyframeTrack:()=>Ln,VideoTexture:()=>oh,WebGL1Renderer:()=>ga,WebGL3DRenderTarget:()=>Vl,WebGLArrayRenderTarget:()=>Hl,WebGLCoordinateSystem:()=>_n,WebGLCubeRenderTarget:()=>fa,WebGLMultipleRenderTargets:()=>Gl,WebGLRenderTarget:()=>tn,WebGLRenderer:()=>ma,WebGLUtils:()=>Xp,WebGPUCoordinateSystem:()=>Ls,WireframeGeometry:()=>Ha,WrapAroundEnding:()=>vr,ZeroCurvatureEnding:()=>zi,ZeroFactor:()=>Bf,ZeroSlopeEnding:()=>ki,ZeroStencilOp:()=>Sm,_SRGBAFormat:()=>la,createCanvasElement:()=>Dp,sRGBEncoding:()=>pi});/**
@@ -4009,47 +4009,77 @@ window.CarPreview=CarPreview;
 const T=window.THREE, P=CarPreview.prototype, angle=2*Math.PI;
 const styles={
  'classic':{name:'昨晚高清原版',size:21,design:'split',stock:'#b1bac4',spec:'保留原模型的轮胎纹理、辐条、螺栓和刹车细节'},
- 'aero19': {name:'19″ 低风阻',size:19,design:'aero',stock:'#a6b0ba',spec:'245/45 R19 · 米其林 e·Primacy'},
- 'sport19':{name:'19″ 运动',size:19,design:'seven',stock:'#838b94',spec:'245/45 R19 · 普利司通 TURANZA 6'},
- 'plum20': {name:'20″ 梅花',size:20,design:'petal',stock:'#a6b0ba',spec:'前 245/40 R20 · 后 265/40 R20（首代 Max）'},
- 'sport21':{name:'21″ 运动',size:21,design:'split',stock:'#353b43',spec:'前 245/35 R21 · 后 265/35 R21（首代 Max）'},
- 'n-diamond19': {name:'19″ 钻石',size:19,design:'diamond',stock:'#a5acb5'},
- 'n-rice20':    {name:'20″ 米型',size:20,design:'rice',stock:'#a5acb5'},
- 'n-plum20':    {name:'20″ 梅花',size:20,design:'newpetal',stock:'#898f98'},
- 'n-blade20':   {name:'20″ 锋刃',size:20,design:'blade',stock:'#a5acb5',note:'新一代仅标准版、Pro 可选'},
- 'n-sport21':   {name:'21″ 运动',size:21,design:'five',stock:'#323840'},
- 'n-forged21':  {name:'21″ 双层锻造梅花',size:21,design:'forged',stock:'#9ea7b4'}
+ 'aero19': {name:'19″ 低风阻',size:19,design:'aero',stock:'#33383d',spec:'245/45 R19 · 米其林 e·Primacy'},
+ 'sport19':{name:'19″ 运动',size:19,design:'seven',stock:'#363c42',spec:'245/45 R19 · 普利司通 TURANZA 6'},
+ 'plum20': {name:'20″ 梅花',size:20,design:'petal',stock:'#363b41',spec:'前 245/40 R20 · 后 265/40 R20（首代 Max）'},
+ 'sport21':{name:'21″ 运动',size:21,design:'split',stock:'#24272b',spec:'前 245/35 R21 · 后 265/35 R21（首代 Max）'},
+ 'n-diamond19': {name:'19″ 钻石',size:19,design:'diamond',stock:'#252a30'},
+ 'n-rice20':    {name:'20″ 米型',size:20,design:'rice',stock:'#545b60'},
+ 'n-plum20':    {name:'20″ 梅花',size:20,design:'newpetal',stock:'#343940'},
+ 'n-blade20':   {name:'20″ 锋刃',size:20,design:'blade',stock:'#aeb3b6',note:'新一代仅标准版、Pro 可选'},
+ 'n-sport21':   {name:'21″ 运动',size:21,design:'five',stock:'#25272a'},
+ 'n-forged21':  {name:'21″ 双层锻造梅花',size:21,design:'forged',stock:'#394147'}
 };
 window.WrapRimStyles=styles;
-// Each contour is [radius, angle offset] in local wheel coordinates.
+// Outlines redrawn from the first-gen launch images and the new SU7
+// configurator / press reference. No Xiaomi raster or OEM CAD is bundled.
+// Points: [normalized radius, offset in radians]. Bodies, machined faces and
+// inset plates have independent sculpted surfaces but share a user paint color.
+const P0=(...x)=>x;
 const profiles={
- aero:[5,[[[.18,-.15],[.45,-.31],[.93,-.44],[.95,.37],[.48,.29],[.18,.13]]],[[[.53,-.23],[.91,-.34],[.91,-.17],[.57,-.08]]]],
- seven:[7,[[[.18,-.23],[.52,-.15],[.98,-.10],[.98,.08],[.57,.11],[.18,.23]]]],
- petal:[5,[[[.17,-.29],[.43,-.49],[.74,-.39],[.97,-.22],[.97,.22],[.74,.39],[.43,.49],[.17,.29]]]],
- split:[5,[[[.18,-.29],[.57,-.22],[.98,-.43],[.99,-.31],[.54,-.03],[.99,.31],[.98,.43],[.57,.22],[.18,.29]]]],
- diamond:[5,[[[.18,-.2],[.45,-.35],[.91,-.49],[.98,-.19],[.95,.12],[.62,.42],[.37,.25],[.18,.18]]],[[[.60,-.29],[.89,-.38],[.94,-.16],[.79,.07],[.58,.03]]]],
- rice:[4,[[[.15,-.28],[.55,-.15],[.98,-.15],[.99,.14],[.47,.17],[.15,.29]],[[.35,.67],[.98,.73],[.98,.82],[.34,.92]]],[[[.79,.25],[.97,.23],[.97,.59],[.84,.52]]]],
- newpetal:[5,[[[.17,-.30],[.38,-.39],[.68,-.34],[.98,-.23],[.98,.23],[.68,.34],[.38,.39],[.17,.30]]],[[[.42,-.22],[.93,-.12],[.93,-.02],[.46,-.06]]]],
- blade:[5,[[[.20,-.29],[.49,-.40],[.96,-.51],[.98,-.02],[.75,.13],[.47,.30],[.20,.20]]],[[[.55,-.19],[.93,-.34],[.92,-.14],[.65,.05]]]],
- five:[5,[[[.18,-.22],[.58,-.19],[.99,-.25],[.99,.18],[.62,.13],[.18,.22]]]],
- forged:[5,[[[.19,-.30],[.45,-.43],[.94,-.43],[.99,-.30],[.59,-.08],[.99,.28],[.96,.41],[.45,.39],[.19,.28]]],[[[.26,-.2],[.56,-.22],[.94,-.35],[.95,-.28],[.57,-.1],[.27,-.08]],[[.24,.07],[.72,.12],[.94,.28],[.93,.35],[.62,.23],[.24,.18]]]]
+ aero:{n:5,main:[P0([.20,-.19],[.39,-.26],[.80,-.30],[.92,-.25],[.98,-.18],[.98,.24],[.92,.35],[.78,.39],[.39,.29],[.20,.21])],
+       cut:[P0([.24,-.13],[.42,-.22],[.91,-.23],[.96,-.17],[.96,.23],[.86,.31],[.46,.28],[.24,.17])],
+      inset:[P0([.34,-.10],[.78,-.23],[.915,-.18],[.932,-.11],[.922,.20],[.84,.28],[.43,.24],[.33,.14])]},
+ seven:{n:5,main:[P0([.21,-.18],[.48,-.08],[.80,.04],[.98,-.02],[.99,.16],[.86,.25],[.68,.18],[.43,.08],[.20,.14])],
+        cut:[P0([.30,-.10],[.55,-.04],[.80,.08],[.98,.035],[.985,.11],[.86,.20],[.66,.13],[.32,.015])]},
+ petal:{n:5,main:[P0([.23,-.19],[.51,-.30],[.81,-.44],[.96,-.35],[.99,-.25],[.99,.25],[.96,.35],[.81,.44],[.51,.30],[.23,.19])],
+        cut:[P0([.23,-.15],[.52,-.29],[.82,-.41],[.95,-.32],[.98,-.23],[.98,.23],[.95,.32],[.82,.41],[.52,.29],[.23,.15])],
+      window:P0([.34,-.095],[.55,-.21],[.81,-.35],[.92,-.29],[.95,-.22],[.95,.22],[.92,.29],[.81,.35],[.55,.21],[.34,.095])},
+ split:{n:5,main:[P0([.21,-.23],[.49,-.27],[.96,-.42],[.98,-.36],[.57,-.12],[.39,.03],[.95,.26],[.98,.33],[.94,.39],[.51,.21],[.22,.18])]},
+ diamond:{n:5,main:[P0([.21,-.22],[.53,-.50],[.78,-.52],[.96,-.47],[.985,-.33],[.99,.30],[.91,.44],[.58,.47],[.26,.22])],
+           cut:[P0([.24,-.15],[.53,-.45],[.80,-.48],[.945,-.44],[.975,-.32],[.975,.29],[.90,.40],[.60,.43],[.29,.20])],
+         inset:[P0([.32,-.11],[.56,-.35],[.77,-.43],[.91,-.41],[.942,-.29],[.943,.27],[.86,.36],[.62,.38],[.34,.17])]},
+ rice:{n:4,main:[P0([.22,-.38],[.36,-.22],[.97,-.11],[.98,.11],[.36,.22],[.22,.38]),P0([.235,.66],[.40,.71],[.97,.757],[.98,.819],[.38,.874],[.23,.91])],
+       cut:[P0([.31,-.12],[.97,-.064],[.97,.064],[.31,.12]),P0([.32,.755],[.975,.779],[.975,.805],[.32,.817])],
+       inset:[P0([.82,.16],[.95,.14],[.95,.68],[.82,.64]),P0([.82,.916],[.95,.89],[.95,1.43],[.82,1.41])]},
+ newpetal:{n:5,main:[P0([.23,-.18],[.47,-.31],[.83,-.51],[.94,-.46],[.99,-.29],[.99,.29],[.94,.46],[.83,.51],[.47,.31],[.23,.18])],
+        cut:[P0([.25,-.14],[.47,-.29],[.83,-.47],[.93,-.43],[.975,-.28],[.975,.28],[.93,.43],[.83,.47],[.47,.29],[.25,.14])],
+      window:P0([.32,-.081],[.50,-.22],[.83,-.41],[.91,-.37],[.95,-.25],[.95,.25],[.91,.37],[.83,.41],[.50,.22],[.32,.081])},
+ blade:{n:5,main:[P0([.20,-.30],[.41,-.36],[.70,-.26],[.97,-.22],[.988,-.03],[.93,.08],[.46,.11],[.24,.23])],
+        cut:[P0([.235,-.19],[.43,-.25],[.73,-.18],[.969,-.16],[.97,-.04],[.91,.04],[.46,.06],[.24,.13])],
+      inset:[P0([.40,.26],[.65,.21],[.95,.16],[.96,.37],[.91,.45],[.62,.41])]},
+ five:{n:5,main:[P0([.20,-.13],[.38,-.10],[.63,-.30],[.97,-.38],[.985,-.315],[.60,-.16],[.55,-.06],[.96,.29],[.98,.35],[.94,.40],[.52,.19],[.30,.12],[.20,.18])]},
+ forged:{n:5,
+        main:[P0([.21,-.19],[.43,-.25],[.78,-.44],[.91,-.43],[.96,-.33],[.99,-.23],[.99,.22],[.95,.35],[.91,.43],[.78,.44],[.43,.25],[.21,.19])],
+        cut:[P0([.24,-.15],[.44,-.23],[.78,-.40],[.90,-.39],[.955,-.30],[.98,-.21],[.98,.21],[.955,.30],[.90,.39],[.78,.40],[.44,.23],[.24,.15])],
+        window:P0([.34,-.08],[.48,-.19],[.81,-.35],[.89,-.34],[.93,-.25],[.954,-.18],[.954,.18],[.93,.25],[.89,.34],[.81,.35],[.48,.19],[.34,.08]),
+        brace:[P0([.22,.34],[.46,.41],[.76,.56],[.95,.57],[.96,.69],[.76,.71],[.46,.65],[.22,.53])]}
 };
-function contours(style,acc=false){
- const [n,base,secondary]=profiles[style.design];
- return Array.from({length:n},(_,i)=>(acc?secondary||[]:base).map(poly=>poly.map(([rad,a])=>[rad*Math.cos(i*angle/n+a+Math.PI/2),rad*Math.sin(i*angle/n+a+Math.PI/2)]))).flat();
+const drawLayers=['brace','main','cut','inset'];
+const brightLips=new Set(['aero','seven','petal','diamond','newpetal','blade','forged']);
+function contours(style,layer){
+ const profile=profiles[style.design],cells=profile[layer]||[];
+ const map=(p,i)=>p.map(([rad,a])=>[rad*Math.cos(i*angle/profile.n+a+Math.PI/2),rad*Math.sin(i*angle/profile.n+a+Math.PI/2)]);
+ return Array.from({length:profile.n},(_,i)=>cells.map(p=>[map(p,i),profile.window&&['main','cut'].includes(layer)?map(profile.window,i):null])).flat();
 }
-function face(c,r,key,col,paint){
+function face(c,r,key,col,paint,custom=false){
  const style=styles[key]||styles.classic;
  const disk=(rad,fill)=>{c.beginPath();c.arc(0,0,rad*r,0,angle);c.fillStyle=fill;c.fill()};
  const alloy=(color,contrast=1)=>{
   const g=c.createLinearGradient(-r,-r,r,r),mix=(hex,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*(1-Math.abs(k))+(k>0?255:0)*Math.abs(k)).toString(16).padStart(2,'0')).join('');
   for(const [at,k] of [[0,-.33],[.18,.21],[.32,-.18],[.48,.42],[.61,-.22],[.78,.24],[1,-.39]])g.addColorStop(at,mix(color,k*contrast));return g;
  };
- const gloss=alloy(col),edge=alloy(col,1.35),secondary=alloy(style.design==='rice'?(paint||'#6b9eb6'):'#5f6872',.83);
+ const gloss=alloy(col), isCustom=custom||col.toLowerCase()!==style.stock;
+ const cutColor=style.design==='rice'?'#71787c':'#bec5cb';
+ const colors={main:col,brace:'#272b31',cut:isCustom?col:cutColor,inset:isCustom?col:(style.design==='rice'?(paint||'#6b9eb6'):'#24282b')};
+ if(isCustom)colors.brace=col;
+ const edge=alloy(isCustom||!brightLips.has(style.design)?col:'#adb6c1',1.35);
  disk(1.025,'#252b33');disk(1,edge);disk(.94,'#161b21');disk(.75,'#4e545a');disk(.68,'#3e444a');
- for(const acc of [false,true]){
-  c.fillStyle=acc?secondary:gloss;
-  for(const ps of contours(style,acc)){c.beginPath();for(let j=0;j<ps.length;j++){const [x,y]=ps[j];if(j)c.lineTo(x*r,-y*r);else c.moveTo(x*r,-y*r)}c.closePath();c.fill()}
+ for(const layer of drawLayers){
+  c.fillStyle=alloy(colors[layer],layer==='cut'?1.3:1);
+  for(const [outer,hole] of contours(style,layer)){
+   c.beginPath();for(const poly of hole?[outer,hole]:[outer]){poly.forEach(([x,y],j)=>j?c.lineTo(x*r,-y*r):c.moveTo(x*r,-y*r));c.closePath();}c.fill('evenodd');
+  }
  }
  disk(.24,gloss);disk(.126,alloy('#303744',.7));
  for(let i=0;i<5;i++){const a=i*angle/5;c.save();c.translate(.18*r*Math.cos(a),.18*r*Math.sin(a));disk(.024,'#22262a');c.restore()}
@@ -4102,7 +4132,7 @@ function alloyStudio(view){
 }
 P.setWrapRimLighting=function(reflection,brightness){
  if(!this.rimCoat)return;
- for(const [key,power] of Object.entries({metal:1.6,lip:2.06,accent:1.34,inside:.62,cap:1.1}))
+ for(const [key,power] of Object.entries({metal:1.6,lip:2.06,accent:1.34,inside:.62,cap:1.1,inset:1.1,brace:1.28,bolts:1.25}))
   this.rimCoat[key].envMapIntensity=power*reflection*brightness;
 };
 P.setWrapRims=function(key,color,paint){
@@ -4111,15 +4141,18 @@ P.setWrapRims=function(key,color,paint){
  if(native)this.nativeWheel.style(key,style.size,color);
  if(!this.rimCoat){
   const mat=(color,roughness,metalness)=>new T.MeshStandardMaterial({color,roughness,metalness});
-  this.rimCoat={metal:mat(style.stock,.31,.78),lip:mat(style.stock,.20,.91),accent:mat('#697384',.34,.72),rubber:mat('#171a20',.90,.02),inside:mat('#282c32',.43,.45),rotor:mat('#707780',.49,.38),cap:mat('#343b42',.34,.42),caliper:mat('#c68d17',.34,.35)};
+  this.rimCoat={metal:mat(style.stock,.31,.78),lip:mat(style.stock,.20,.91),accent:mat('#697384',.28,.80),inset:mat('#25282c',.36,.59),brace:mat('#272b31',.32,.68),bolts:mat('#464a50',.25,.73),rubber:mat('#171a20',.90,.02),inside:mat('#282c32',.43,.45),rotor:mat('#707780',.49,.38),cap:mat('#343b42',.34,.42),caliper:mat('#c68d17',.34,.35)};
  }
  const m=this.rimCoat;m.metal.color.set(color||style.stock);
- m.lip.color.copy(m.metal.color).lerp(new T.Color(0xc5ced8),.21);
+ const finish=new T.Color(color||'#c5cdd5');
+ m.lip.color.copy(color||!brightLips.has(style.design)?m.metal.color:finish);
+ m.accent.color.set(color||(style.design==='rice'?'#71787c':'#bec5cb'));
+ m.inset.color.set(color||(style.design==='rice'?(paint||'#6b9eb6'):'#24282b'));
+ m.brace.color.set(color||'#272b31');
  if(key!=='classic'&&!this.alloyEnv){
   this.alloyEnv=alloyStudio(this);
-  for(const k of ['metal','lip','accent','inside','cap'])m[k].envMap=this.alloyEnv.texture;
+  for(const k of ['metal','lip','accent','inside','cap','inset','brace','bolts'])m[k].envMap=this.alloyEnv.texture;
  }
- m.accent.color.set(style.design==='rice'?(paint||'#6b9eb6'):style.design==='forged'?'#939da8':'#576371');
  if(this.rimGroup?.parent===this.car&&this.rimStyle===style)return;
  if(this.rimGroup?.parent===this.car){this.rimGroup.traverse(o=>o.geometry?.dispose());this.rimGroup.removeFromParent()}
  const all=this.rimGroup=new T.Group();this.rimStyle=style;all.userData.mountCount=this.rimMounts?.length||0;
@@ -4140,18 +4173,26 @@ P.setWrapRims=function(key,color,paint){
   // A machined annulus with a stepped inner shoulder and rounded outer edge.
   const rimProfile=[[.916,-.087],[.921,-.056],[.932,-.035],[.949,-.027],[.977,-.024],[.996,-.027],[1.005,-.039],[1.008,-.058],[1.001,-.073],[.987,-.088],[.916,-.087]];
   add(new T.LatheGeometry(rimProfile.map(([rad,h])=>new T.Vector2(r*rad,-r*h)),96),m.lip).rotation.x=Math.PI/2;
-  ring(r*.919,r*.009,m.accent,-r*.047);
-  for(const acc of [false,true]){
-   const polygons=contours(style,acc);
+  ring(r*.919,r*.009,m.metal,-r*.047);
+  const layerSpecs={
+   brace:[m.brace,-.183,.071,.009,.011],
+   main:[m.metal,-.146,.072,.009,.010],
+   cut:[m.accent,-.074,.008,.004,.004],
+   inset:[m.inset,-.062,.012,.004,.004]
+  };
+  for(const layer of drawLayers){
+   const [mat,z,depth,bevel,bevelDepth]=layerSpecs[layer],polygons=contours(style,layer);
    if(!polygons.length)continue;
-   const shapes=polygons.map(ps=>{const s=new T.Shape();ps.forEach(([x,y],i)=>i?s.lineTo(r*x,r*y):s.moveTo(r*x,r*y));s.closePath();return s});
-   add(new T.ExtrudeGeometry(shapes,{depth:r*.08,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:r*.011,bevelThickness:r*.012}),acc?m.accent:m.metal,(-.143+(acc?.03:0))*r);
+   const path=(g,points)=>{points.forEach(([x,y],i)=>i?g.lineTo(r*x,r*y):g.moveTo(r*x,r*y));g.closePath();return g;};
+   const shapes=polygons.map(([ps,hole])=>{const shape=path(new T.Shape(),ps);if(hole)shape.holes.push(path(new T.Path(),hole));return shape;});
+   add(new T.ExtrudeGeometry(shapes,{depth:r*depth,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:r*bevel,bevelThickness:r*bevelDepth}),mat,z*r);
   }
-  disk(r*.25,r*.085,m.metal,-.062*r);disk(r*.136,r*.042,m.cap,-.019*r);
-  ring(r*.137,r*.006,m.lip,.0015);
+  disk(r*.29,r*.073,m.metal,-.069*r);
+  disk(r*.126,r*.04,m.cap,-.017*r);
+  ring(r*.127,r*.006,m.cap,.0015);
   for(let j=0;j<5;j++){
    const a=j*angle/5, recess=disk(r*.036,.007,m.inside,-r*.011);
-   const bolt=add(new T.CylinderGeometry(r*.019,r*.024,r*.025,6),m.lip,r*.002);bolt.rotation.x=Math.PI/2;
+   const bolt=add(new T.CylinderGeometry(r*.019,r*.024,r*.025,6),m.bolts,r*.002);bolt.rotation.x=Math.PI/2;
    for(const m of [recess,bolt]){m.position.x=Math.cos(a)*.185*r;m.position.y=Math.sin(a)*.185*r}
   }
  }
@@ -4232,17 +4273,22 @@ function makeNativeWheels(view,geom,mat,mounts){
   return {i,m,x,y,z,local};
  });
  const wm=parts[0].material,u={value:new T.Color(1,1,1)},level={value:0};
+ const centers={value:mounts.map(m=>new T.Vector4(m.x,m.y,1/m.radiusX,1/m.radius))};
  wm.onBeforeCompile=s=>{
-  s.uniforms.wrapWheelTone=u;s.uniforms.wrapWheelToneLevel=level;
-  s.fragmentShader='uniform vec3 wrapWheelTone; uniform float wrapWheelToneLevel;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
+  s.uniforms.wrapWheelTone=u;s.uniforms.wrapWheelToneLevel=level;s.uniforms.wrapWheelCenters=centers;
+  s.vertexShader='varying vec2 wrapRimXY;\n'+s.vertexShader.replace('#include <begin_vertex>', '#include <begin_vertex>\nwrapRimXY=position.xy;');
+  s.fragmentShader='varying vec2 wrapRimXY; uniform vec3 wrapWheelTone; uniform float wrapWheelToneLevel; uniform vec4 wrapWheelCenters[4];\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
    vec3 base=diffuseColor.rgb;
    float lum=dot(base,vec3(.2126,.7152,.0722));
-   float sat=max(base.r,max(base.g,base.b))-min(base.r,min(base.g,base.b));
-   float mask=(1.-smoothstep(.035,.19,sat))*smoothstep(.035,.26,lum)*wrapWheelToneLevel;
-   vec3 recolor=min(vec3(1.),base*wrapWheelTone/vec3(.44,.49,.55));
+   float rr=10.;
+   for(int i=0;i<4;i++){vec4 wheel=wrapWheelCenters[i];rr=min(rr,length((wrapRimXY-wheel.xy)*wheel.zw));}
+   // Keep the original small printed center badge; treat all the remaining
+   // wheel face as alloy, including the almost-black factory spokes.
+   float mask=smoothstep(.070,.088,rr)*wrapWheelToneLevel;
+   vec3 recolor=wrapWheelTone*(.54+lum*1.05)+vec3(lum*.055);
    diffuseColor.rgb=mix(base,recolor,mask);`);
  };
- wm.customProgramCacheKey=()=> 'su7-native-wheel-face-v2';
+ wm.customProgramCacheKey=()=> 'su7-native-alloy-fullface-v3';
  let state='';
  view.nativeWheel={parent:view.car,style(key,size,color){
    const stock=key==='classic';
@@ -4481,9 +4527,9 @@ function overview(){
  return pop('痛车｜平面图与贴纸分布','<main><h1>痛车平面图与贴纸分布</h1><p>'+esc(s.modelLabel||'SU7 Pro 参考模型')+' · '+esc(dimensionText(s))+'</p><p class="warning">'+warning+'</p><p>投影参考图（非 1:1）。表中 X/Y 为各视图画布左上角起算的贴纸中心；横向向右、纵向向下。宽高为旋转前尺寸。</p><div class="views">'+shots+'</div><h2>贴纸位置表 · '+rows.length+' 张</h2>'+table+'</main>',
  '@page{size:A4 landscape;margin:10mm}main{max-width:280mm;margin:auto;background:white;padding:5mm}h1,h2,p{margin:0 0 2mm}.warning{color:#b64021}.views{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2mm;margin:4mm 0}figure{margin:0;text-align:center;break-inside:avoid}figure img{display:block;width:100%;height:43mm;object-fit:contain;background:#fff;border:1px solid #ccc}table{border-collapse:collapse;width:100%;font-size:10px}td,th{border:1px solid #aaa;padding:3px;text-align:center}thead{display:table-header-group}tr{break-inside:avoid}');
 }
-function tilePages(l,orientation='landscape',prefix=''){
- const b=bounds(l),g=grid(b.w,b.h,orientation), image=imageMarkup(l,b);
- const file=prefix+'1:1 贴纸 · '+(l.name||'未命名')+' · '+(names[l.side]||l.side);
+function tilePages(l,orientation='landscape',prefix='',custom){
+ const b=custom?.size||bounds(l),g=grid(b.w,b.h,orientation), image=custom?.art||imageMarkup(l,b);
+ const file=custom?.title||prefix+'1:1 贴纸 · '+(l.name||'未命名')+' · '+(names[l.side]||l.side);
  const pages=g.tiles.map((t,i)=>{
  const {x,y,col,row}=t, sw=g.sW,sh=g.sH;
  // Draw registration lines at the start of each subsequent sheet's image;
@@ -4492,10 +4538,10 @@ function tilePages(l,orientation='landscape',prefix=''){
  if(col<g.cols-1)guide.push('M '+g.dx+' 0 V '+sh);
  if(row<g.rows-1)guide.push('M 0 '+g.dy+' H '+sw);
  const marks='<path d="M0 3 V0 H3 M'+(sw-3)+' 0 H'+sw+' V3 M0 '+(sh-3)+' V'+sh+' H3 M'+(sw-3)+' '+sh+' H'+sw+' V'+(sh-3)+'" fill="none" stroke="#222" stroke-width=".35"/><path d="'+guide.join(' ')+'" fill="none" stroke="#222" stroke-width=".25" stroke-dasharray="2 1"/>';
- const tileSvg='<svg x="0" y="0" width="'+sw+'" height="'+sh+'" viewBox="'+x+' '+y+' '+sw+' '+sh+'" overflow="hidden">'+image+'</svg>';
+ const tileSvg='<svg x="0" y="0" width="'+sw+'" height="'+sh+'" viewBox="'+x+' '+y+' '+sw+' '+sh+'" overflow="hidden">'+image.replaceAll('__OUTLINE__','measured-cut-'+i)+'</svg>';
  const artwork=svg(sw,sh,tileSvg+marks);
  const scale=svg(105,8,'<path d="M2 1 V6 M2 3.5 H102 M102 1 V6" fill="none" stroke="#111" stroke-width=".25"/><text x="52" y="7.5" font-size="2.6" text-anchor="middle">100 mm 校准线（两端刻线之间）</text>');
- return '<section><h1>'+esc(file)+'</h1><p>第 '+(i+1)+'／'+g.tiles.length+' 张 · 行 '+(row+1)+' 列 '+(col+1)+'　｜　左上原点 X '+x+' / Y '+y+' mm　｜　搭接 '+g.overlap+' mm</p><p>未旋转尺寸 '+mm(l.w)+' × '+mm(l.h)+' mm　｜　旋转后外框 '+mm(b.w)+' × '+mm(b.h)+' mm　｜　定位 X '+mm(l.x)+' / Y '+mm(l.y)+' mm · '+mm(l.rotation)+'°</p>'+artwork+'<div class="footer">'+scale+'<small>'+warning+'</small></div></section>';
+ return '<section><h1>'+esc(file)+'</h1><p>第 '+(i+1)+'／'+g.tiles.length+' 张 · 行 '+(row+1)+' 列 '+(col+1)+'　｜　左上原点 X '+x+' / Y '+y+' mm　｜　搭接 '+g.overlap+' mm</p><p>'+(custom?.line||('未旋转尺寸 '+mm(l.w)+' × '+mm(l.h)+' mm　｜　旋转后外框 '+mm(b.w)+' × '+mm(b.h)+' mm　｜　定位 X '+mm(l.x)+' / Y '+mm(l.y)+' mm · '+mm(l.rotation)+'°'))+'</p>'+artwork+'<div class="footer">'+scale+'<small>'+(custom?.note||warning)+'</small></div></section>';
  }).join('');
  return {file,pages,count:g.tiles.length};
 }
@@ -4510,6 +4556,65 @@ function pack(){
  const shots=views(s).map(v=>'<figure><img src="'+v.canvas.toDataURL('image/png')+'"><figcaption>'+names[v.side]+'</figcaption></figure>').join('');
  const cover='<section class="cover"><h1>SU7 贴纸定位与 1:1 打印</h1><p>'+esc(s.modelLabel)+' · '+esc(dimensionText(s))+' · '+layers.length+' 张贴纸 / '+count+' 页 A4</p><p>本页是位置示意，非原大。后续页是贴纸本身 1:1，打印时选实际大小并核对 100 mm 校准线。</p><p>贴纸中心 X/Y 从各视图左上角算；尾翼为独立贴片。'+(s.wing?.enabled?'尾翼 '+s.wing.width+' × '+s.wing.depth+' mm，'+(s.wing.measured?'用户填写实测。':'预览估算，不能直接下料。'):'')+'</p><p>'+warning+'</p><div class="packviews">'+shots+'</div><table><thead><tr>'+cell(headings,'th')+'</tr></thead><tbody>'+allRows(s).map(r=>'<tr>'+cell(r,'td')+'</tr>').join('')+'</tbody></table></section>';
  return pop('SU7 贴纸定位与 1:1 打印',cover+layers.map((l,i)=>tilePages(l,'landscape','第 '+(i+1)+' 张 · ').pages).join(''),sheetCSS());
+}
+function measuredOutline(raw,w,h){
+ const lines=String(raw||'').trim().split(/\r?\n/).filter(l=>l.trim());
+ if(!lines.length)return [];
+ if(lines.length<3||lines.length>60)throw Error('实测轮廓需 3–60 个坐标点，每行一组 X,Y。');
+ const pts=lines.map(line=>{
+  const m=line.trim().match(/^(\d+(?:\.\d{1,3})?)\s*[,，]\s*(\d+(?:\.\d{1,3})?)$/);
+  if(!m||+m[1]>w||+m[2]>h)throw Error('坐标格式有误或超出实测宽高，请检查 X,Y（mm）。');
+  return [+m[1],+m[2]];
+ });
+ if(new Set(pts.map(p=>p.join(','))).size!==pts.length)throw Error('轮廓点不可重复，系统会自动闭合。');
+ const cross=(a,b,c)=>(b[0]-a[0])*(c[1]-a[1])-(b[1]-a[1])*(c[0]-a[0]);
+ const sign=(v)=>Math.abs(v)<1e-8?0:Math.sign(v);
+ const between=(a,b,p)=>p.every((v,k)=>v>=Math.min(a[k],b[k])&&v<=Math.max(a[k],b[k]));
+ const intersects=(a,b,c,d)=>{
+  const u=sign(cross(a,b,c)),v=sign(cross(a,b,d)),r=sign(cross(c,d,a)),t=sign(cross(c,d,b));
+  return (u*v<0&&r*t<0)||(!u&&between(a,b,c))||(!v&&between(a,b,d))||(!r&&between(c,d,a))||(!t&&between(c,d,b));
+ };
+ for(let i=0;i<pts.length;i++){
+  const a=pts[i],b=pts[(i+1)%pts.length],prev=pts[(i+pts.length-1)%pts.length];
+  if(!sign(cross(prev,a,b))&&(prev[0]-a[0])*(b[0]-a[0])+(prev[1]-a[1])*(b[1]-a[1])>0)throw Error('轮廓边不能重叠或折返。');
+  for(let j=i+2;j<pts.length;j++){
+   if(i===0&&j===pts.length-1)continue;
+   if(intersects(a,b,pts[j],pts[(j+1)%pts.length]))throw Error('轮廓边不能相交或相切，请按边缘顺序输入。');
+  }
+ }
+ if(Math.abs(pts.reduce((sum,p,i)=>{const q=pts[(i+1)%pts.length];return sum+p[0]*q[1]-p[1]*q[0]},0))<1e-7)throw Error('轮廓必须围出有效区域。');
+ return pts;
+}
+function measuredBox(options){
+ const w=Number(options.w),h=Number(options.h);
+ if(!Number.isFinite(w)||!Number.isFinite(h)||w<5||h<5||w>5000||h>5000)throw Error('请填写实测宽高：5–5000 mm。');
+ const size={w:w+4,h:h+4}, name=String(options.name||'实测区域').slice(0,36);
+ const points=measuredOutline(options.points,w,h);
+ const poly=points.map(([x,y])=>mm(x+2)+','+mm(y+2)).join(' ');
+ const outline=points.length?'<polygon points="'+poly+'"':'<rect x="2" y="2" width="'+mm(w)+'" height="'+mm(h)+'"';
+ let art='';
+ if(options.layer){
+   const l=options.layer,b=bounds(l);
+   if(b.w>w||b.h>h)throw Error('当前贴纸（含旋转外框）超出实测矩形，请先缩小贴纸或修正尺寸。');
+   art='<g transform="translate('+mm((size.w-b.w)/2)+' '+mm((size.h-b.h)/2)+')">'+imageMarkup(l,b)+'</g>';
+ }
+ if(poly&&art)art='<clipPath id="__OUTLINE__"><polygon points="'+poly+'"/></clipPath><g clip-path="url(#__OUTLINE__)">'+art+'</g>';
+ art+=outline+' fill="none" stroke="#111" stroke-width=".28" stroke-dasharray="2 1"/>';
+ return {size,art,title:'1:1 实测'+(poly?'多边形':'矩形')+' · '+name,line:(poly?'虚线为实测轮廓；坐标范围 ':'虚线矩形 ')+mm(w)+' × '+mm(h)+' mm（到线中心）；'+(options.layer?'贴图居中、不缩放；超出轮廓的部分不打印。':'空白试贴版，不含图片。'),note:'仅按录入尺寸／坐标成图，不是原厂曲面轮廓。先用普通纸复核，不要覆盖安全部件。'};
+}
+function panel(options){
+ const l=options.include?pick():null;
+ const custom=measuredBox({...options,layer:l}),t=tilePages(l, 'landscape','',custom);
+ return pop(t.file,t.pages,sheetCSS());
+}
+function sample(){
+ const c=document.createElement('canvas');c.width=900;c.height=270;const ctx=c.getContext('2d');
+ ctx.fillStyle='#282b52';ctx.fillRect(0,0,900,270);ctx.fillStyle='#d4fb76';ctx.fillRect(28,28,844,7);ctx.fillRect(28,236,844,7);
+ ctx.fillStyle='#ffffff';ctx.font='bold 77px sans-serif';ctx.textAlign='center';ctx.fillText('SU7 / TEST FIT',450,162);
+ const layer={w:100,h:30,rotation:0,opacity:1,src:c.toDataURL('image/png')};
+ const custom=measuredBox({w:100,h:30,name:'试贴样张（非原厂）',layer});
+ const t=tilePages(null,'landscape','',custom);
+ return pop(t.file,t.pages,sheetCSS());
 }
 function sticker(){
  const l=pick(),b=bounds(l);
@@ -4529,7 +4634,7 @@ function download(){
  return dl(c.toDataURL('image/png'),'痛车_平面投影图.png');
 }
 const guard=fn=>function(...args){try{return fn(...args)}catch(e){if(typeof alert==='function')alert(e.message||String(e));else throw e}};
-const exported={init:config=>{api=config},overview:guard(overview),pack:guard(pack),tile:guard(tile),download:guard(download),sticker:guard(sticker),csv:guard(csv),_test:{grid,bounds,flipped,allRows,csvCell}};
+const exported={init:config=>{api=config},overview:guard(overview),pack:guard(pack),tile:guard(tile),panel:guard(panel),sample:guard(sample),download:guard(download),sticker:guard(sticker),csv:guard(csv),_test:{grid,bounds,flipped,allRows,csvCell,measuredBox,measuredOutline}};
 root.WrapPrint=exported;
 if(typeof module!=='undefined'&&module.exports)module.exports=exported;
 })(globalThis);
@@ -4600,7 +4705,7 @@ function renderPlan(v,opts={}){
    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(frame,pad,pad,vw,vh);
    if(kind==='reference'&&S.rimStyle!=='classic'&&(v==='left'||v==='right')){
      const points=v==='left'?[.21831,.79765]:[.21452,.79719], r=(S.rimStyle.endsWith('19')?242:S.rimStyle.endsWith('20')?254:267)*S.dims.length/4997*scale;
-     for(const u of points){c.save();c.translate(pad+vw*u,pad+vh*.7489);WrapRimFace(c,r,S.rimStyle,currentRimColor(),S.color);c.restore()}
+     for(const u of points){c.save();c.translate(pad+vw*u,pad+vh*.7489);WrapRimFace(c,r,S.rimStyle,currentRimColor(),S.color,!!S.rimColor);c.restore()}
    }
    if(kind==='reference'){
      const lc=document.createElement('canvas');lc.width=vw;lc.height=vh;
@@ -4697,14 +4802,14 @@ function rimUI(){
  $('rimstyle').value=S.rimStyle;$('rimcolor').value=color;
  $('rimpreset').value=S.rimColor?([...$('rimpreset').options].some(o=>o.value===S.rimColor)?S.rimColor:''):'stock';
  const upcoming=S.rimStyle.startsWith('n-');
- $('rimspec').textContent=S.rimStyle==='classic'?rim.spec+(S.rimColor&&!car?' · 原版改色需启用 3D':''):upcoming?(rim.note?rim.note+' · ':'')+'官网款式视觉模拟；套用到首代不代表可装车。':
-  (S.model==='pro'&&S.rimStyle==='plum20'?'前后 245/40 R20（首代 Pro）':rim.spec)+(S.model==='pro'&&['sport19','sport21'].includes(S.rimStyle)?' · 此款非首代 Pro 原厂选配':'')+' · 造型近似，不作改装规格';
+ $('rimspec').textContent=S.rimStyle==='classic'?rim.spec+(S.rimColor&&!car?' · 原版改色需启用 3D':''):upcoming?(rim.note?rim.note+' · ':'')+'按官方图重建外观；套用到首代不代表可装车。':
+  (S.model==='pro'&&S.rimStyle==='plum20'?'前后 245/40 R20（首代 Pro）':rim.spec)+(S.model==='pro'&&['sport19','sport21'].includes(S.rimStyle)?' · 此款非首代 Pro 原厂选配':'')+' · 按首代选装图重建外观，不作改装规格';
  const c=$('rimmini').getContext('2d');c.clearRect(0,0,120,120);
  const photo=flatFallback.left;
  if(S.rimStyle==='classic'&&photo?.naturalWidth){
    const h=photo.naturalWidth*.146; c.imageSmoothingQuality='high';
    c.drawImage(photo,photo.naturalWidth*.79765-h/2,photo.naturalHeight*.7489-h/2,h,h,0,0,120,120)
- }else{c.save();c.translate(60,60);WrapRimFace(c,54,S.rimStyle,color,S.color);c.restore()}
+ }else{c.save();c.translate(60,60);WrapRimFace(c,54,S.rimStyle,color,S.color,!!S.rimColor);c.restore()}
 }
 $('rimstyle').onchange=e=>{if(Object.hasOwn(rims,e.target.value)){S.rimStyle=e.target.value;update()}};
 $('rimcolor').oninput=e=>{S.rimColor=e.target.value;rimUI();redraw()};
@@ -4883,5 +4988,7 @@ new ResizeObserver(redraw).observe(g.parentElement);
 new ResizeObserver(drawFlatViewport).observe(view);
 WrapPrint.init({getState:()=>S,renderPlan,shape});
 for(const [id,m] of [['pack','pack'],['overview','overview'],['tile','tile'],['download','download'],['sticker','sticker'],['csv','csv']])$(id).onclick=()=>{try{WrapPrint[m]()}catch(e){say(e.message||'导出失败');console.error(e)}};
+$('printsample').onclick=()=>WrapPrint.sample();
+$('printpanel').onclick=()=>WrapPrint.panel({w:$('cutw').value,h:$('cuth').value,name:$('cutpart').value,points:$('cutpoints').value,include:$('cutart').checked});
 update();
 </script></body></html>
