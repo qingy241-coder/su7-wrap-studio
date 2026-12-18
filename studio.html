@@ -3996,7 +3996,7 @@ diffuseColor.rgb=decalOver(diffuseColor.rgb, pp.x>=0.0?texture2D(wrap3,vec2(Z,Y)
     const [main,back,sky,floor,ai,si,fi,bg,base,refl,x,y,z]=lightModes[lighting]||lightModes.studio;
     const b=clamp(num(brightness,100),40,165)/100;this.hemi.color.set(sky);this.hemi.groundColor.set(floor);this.hemi.intensity=ai*b;
     this.sun.color.set(main);this.sun.position.set(x,y,z);this.sun.intensity=si*b;this.fill.color.set(back);this.fill.intensity=fi*b;
-    this.renderer.setClearColor(bg,1);this.ground.material.color.set(base);this.paint.envMapIntensity=refl*b;this.wingBase.envMapIntensity=refl*b;
+    this.renderer.setClearColor(bg,1);this.ground.material.color.set(base);this.paint.envMapIntensity=refl*b;this.wingBase.envMapIntensity=refl*b;this.setWrapRimLighting?.(refl,b);
     for(const m of this.car.children)if(m.userData.detail&&m.material?.isMeshStandardMaterial)m.material.envMapIntensity=refl*b;
     this.viewDims=d;
     return this.drawCamera(d,yaw,pitch,zoom);
@@ -4041,12 +4041,17 @@ function contours(style,acc=false){
 function face(c,r,key,col,paint){
  const style=styles[key]||styles.classic;
  const disk=(rad,fill)=>{c.beginPath();c.arc(0,0,rad*r,0,angle);c.fillStyle=fill;c.fill()};
- disk(1.025,'#252b33');disk(1,col);disk(.94,'#161b21');disk(.75,'#4e545a');disk(.68,'#3e444a');
+ const alloy=(color,contrast=1)=>{
+  const g=c.createLinearGradient(-r,-r,r,r),mix=(hex,k)=>'#'+[1,3,5].map(i=>Math.round(parseInt(hex.slice(i,i+2),16)*(1-Math.abs(k))+(k>0?255:0)*Math.abs(k)).toString(16).padStart(2,'0')).join('');
+  for(const [at,k] of [[0,-.33],[.18,.21],[.32,-.18],[.48,.42],[.61,-.22],[.78,.24],[1,-.39]])g.addColorStop(at,mix(color,k*contrast));return g;
+ };
+ const gloss=alloy(col),edge=alloy(col,1.35),secondary=alloy(style.design==='rice'?(paint||'#6b9eb6'):'#5f6872',.83);
+ disk(1.025,'#252b33');disk(1,edge);disk(.94,'#161b21');disk(.75,'#4e545a');disk(.68,'#3e444a');
  for(const acc of [false,true]){
-  c.fillStyle=acc?(style.design==='rice'?paint:'#5f6872'):col;
+  c.fillStyle=acc?secondary:gloss;
   for(const ps of contours(style,acc)){c.beginPath();for(let j=0;j<ps.length;j++){const [x,y]=ps[j];if(j)c.lineTo(x*r,-y*r);else c.moveTo(x*r,-y*r)}c.closePath();c.fill()}
  }
- disk(.24,col);disk(.126,'#303744');
+ disk(.24,gloss);disk(.126,alloy('#303744',.7));
  for(let i=0;i<5;i++){const a=i*angle/5;c.save();c.translate(.18*r*Math.cos(a),.18*r*Math.sin(a));disk(.024,'#22262a');c.restore()}
 }
 window.WrapRimFace=face;
@@ -4079,15 +4084,41 @@ function batchRims(all){
   all.add(new T.Mesh(geom,mat));
  }
 }
+// Strip softboxes produce directional reflections on the curved machined lip
+// and bevels. This small shared map is generated once, never while orbiting.
+function alloyStudio(view){
+ const room=new T.Scene();room.background=new T.Color(0x424d60);
+ const g=new T.PlaneGeometry(1,1),mats=[];
+ const panel=(width,height,x,y,z,color,power)=>{
+  const mat=new T.MeshBasicMaterial({color,side:T.DoubleSide,toneMapped:false});
+  mat.color.multiplyScalar(power);mats.push(mat);
+  const o=new T.Mesh(g,mat);o.scale.set(width,height,1);o.position.set(x,y,z);o.lookAt(0,0,0);room.add(o);
+ };
+ panel(7,1.4,0,4,3,0xfff2e1,3.3);panel(6,.55,0,.7,-5,0xe4efff,3.8);
+ panel(1.6,7,-4,1,1,0xe8f2ff,2.6);panel(.8,4,4,2,-1,0xffffff,3.6);
+ panel(7,3,0,-4,0,0xa3acc1,.47);
+ const pmrem=new T.PMREMGenerator(view.renderer);
+ try{return pmrem.fromScene(room,.015,.1,16);}finally{g.dispose();mats.forEach(m=>m.dispose());pmrem.dispose();}
+}
+P.setWrapRimLighting=function(reflection,brightness){
+ if(!this.rimCoat)return;
+ for(const [key,power] of Object.entries({metal:1.6,lip:2.06,accent:1.34,inside:.62,cap:1.1}))
+  this.rimCoat[key].envMapIntensity=power*reflection*brightness;
+};
 P.setWrapRims=function(key,color,paint){
  const style=styles[key]||styles.classic;
  const native=this.nativeWheel?.parent===this.car;
  if(native)this.nativeWheel.style(key,style.size,color);
  if(!this.rimCoat){
   const mat=(color,roughness,metalness)=>new T.MeshStandardMaterial({color,roughness,metalness});
-  this.rimCoat={metal:mat(style.stock,.30,.64),accent:mat('#697384',.38,.46),rubber:mat('#171a20',.90,.02),inside:mat('#282c32',.54,.19),rotor:mat('#707780',.49,.38),cap:mat('#343b42',.42,.28),caliper:mat('#c68d17',.34,.35)};
+  this.rimCoat={metal:mat(style.stock,.31,.78),lip:mat(style.stock,.20,.91),accent:mat('#697384',.34,.72),rubber:mat('#171a20',.90,.02),inside:mat('#282c32',.43,.45),rotor:mat('#707780',.49,.38),cap:mat('#343b42',.34,.42),caliper:mat('#c68d17',.34,.35)};
  }
  const m=this.rimCoat;m.metal.color.set(color||style.stock);
+ m.lip.color.copy(m.metal.color).lerp(new T.Color(0xc5ced8),.21);
+ if(key!=='classic'&&!this.alloyEnv){
+  this.alloyEnv=alloyStudio(this);
+  for(const k of ['metal','lip','accent','inside','cap'])m[k].envMap=this.alloyEnv.texture;
+ }
  m.accent.color.set(style.design==='rice'?(paint||'#6b9eb6'):style.design==='forged'?'#939da8':'#576371');
  if(this.rimGroup?.parent===this.car&&this.rimStyle===style)return;
  if(this.rimGroup?.parent===this.car){this.rimGroup.traverse(o=>o.geometry?.dispose());this.rimGroup.removeFromParent()}
@@ -4101,23 +4132,26 @@ P.setWrapRims=function(key,color,paint){
   const profile=[[r*.99,-w],[t*.91,-w],[t*.978,-w*.89],[t,-w*.75],[t,-w*.28],[t*.984,-w*.17],[t*.931,-w*.09],[r*1.03,-w*.045],[r*.992,-w*.05],[r*.99,-w]].map(([x,y])=>new T.Vector2(x,y));
   if(!native)add(new T.LatheGeometry(profile,64),m.rubber).rotation.x=Math.PI/2;
   const disk=(rad,dep,mat,z)=>{const obj=add(new T.CylinderGeometry(rad,rad,dep,40),mat,z);obj.rotation.x=Math.PI/2;return obj};
-  const ring=(rad,tube,mat,z)=>add(new T.TorusGeometry(rad,tube,8,48),mat,z);
+  const ring=(rad,tube,mat,z)=>add(new T.TorusGeometry(rad,tube,12,80),mat,z);
   if(!native){
    disk(r*.955,.022,m.inside,-w*.48);disk(r*.738,.012,m.rotor,-w*.27);ring(r*.68,r*.014,m.inside,-w*.24);
    const cal=add(new T.BoxGeometry(r*.19,r*.49,.041),m.caliper,-w*.19);cal.position.x=.56*r;cal.rotation.z=.38;
   }else ring(r*.942,r*.041,m.inside,-w*.155);
-  ring(r*.976,r*.033,m.metal,-w*.045);ring(r*.92,r*.014,m.accent,-w*.055);ring(r*1.014,r*.007,m.accent,-w*.025);
+  // A machined annulus with a stepped inner shoulder and rounded outer edge.
+  const rimProfile=[[.916,-.087],[.921,-.056],[.932,-.035],[.949,-.027],[.977,-.024],[.996,-.027],[1.005,-.039],[1.008,-.058],[1.001,-.073],[.987,-.088],[.916,-.087]];
+  add(new T.LatheGeometry(rimProfile.map(([rad,h])=>new T.Vector2(r*rad,-r*h)),96),m.lip).rotation.x=Math.PI/2;
+  ring(r*.919,r*.009,m.accent,-r*.047);
   for(const acc of [false,true]){
    const polygons=contours(style,acc);
    if(!polygons.length)continue;
    const shapes=polygons.map(ps=>{const s=new T.Shape();ps.forEach(([x,y],i)=>i?s.lineTo(r*x,r*y):s.moveTo(r*x,r*y));s.closePath();return s});
-   add(new T.ExtrudeGeometry(shapes,{depth:r*.08,bevelEnabled:true,bevelSegments:3,steps:1,bevelSize:r*.011,bevelThickness:r*.012}),acc?m.accent:m.metal,(-.143+(acc?.03:0))*r);
+   add(new T.ExtrudeGeometry(shapes,{depth:r*.08,bevelEnabled:true,bevelSegments:5,steps:1,bevelSize:r*.011,bevelThickness:r*.012}),acc?m.accent:m.metal,(-.143+(acc?.03:0))*r);
   }
   disk(r*.25,r*.085,m.metal,-.062*r);disk(r*.136,r*.042,m.cap,-.019*r);
-  ring(r*.137,r*.006,m.accent,.0015);
+  ring(r*.137,r*.006,m.lip,.0015);
   for(let j=0;j<5;j++){
    const a=j*angle/5, recess=disk(r*.036,.007,m.inside,-r*.011);
-   const bolt=disk(r*.020,.008,m.accent,-r*.001);
+   const bolt=add(new T.CylinderGeometry(r*.019,r*.024,r*.025,6),m.lip,r*.002);bolt.rotation.x=Math.PI/2;
    for(const m of [recess,bolt]){m.position.x=Math.cos(a)*.185*r;m.position.y=Math.sin(a)*.185*r}
   }
  }
