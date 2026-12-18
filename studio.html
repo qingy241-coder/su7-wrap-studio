@@ -4,11 +4,14 @@
 #wingcontrols button,#wingcontrols select{min-height:39px}#wingwidth,#wingdepth{width:min(100px,28%);margin-left:6px}#pack{grid-column:1/-1}.stage{touch-action:none}
 #lighttools select{min-height:40px}#brightness{vertical-align:middle;width:min(125px,30vw)}#brightnessvalue{display:inline-block;min-width:3.1em;font-variant-numeric:tabular-nums}
 .planbox{overflow:hidden}.planbox canvas{width:100%;height:auto;display:block;image-rendering:auto}main>*{min-width:0}#planstatus{font-size:12px;color:#c0ccd5}@media(max-width:500px){main{padding-inline:9px}#faces{gap:6px}#faces button{min-height:38px;padding-inline:10px}}
+.zoomtools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.zoomtools output{min-width:4ch;text-align:center;color:var(--muted);font-variant-numeric:tabular-nums}.planview{position:relative;overflow:hidden;touch-action:none}.planview canvas{transform-origin:0 0}.planview[data-pan=true] canvas{cursor:grab}.planview[data-moving=true] canvas{cursor:grabbing}.zoomhelp{font-size:12px}
+@media(pointer:coarse){.zoomtools button{min-height:38px}}
+#rimmini{width:58px;height:58px;flex:none}.rimoptions{display:flex;gap:6px 10px;align-items:center;flex-wrap:wrap;flex:1;min-width:0}.rimoptions label{display:flex;gap:5px;align-items:center}.rimoptions select{max-width:100%;min-height:34px}.rimoptions small{width:100%}#rimstyle{width:min(45vw,240px)}
 </style></head><body>
 <header><div><div class="eye">SU7 MAX / 贴膜设计室</div><h1>阿言做给小莫的 DIY 小工具</h1></div><div class="head-tools"><button id="demo">载入试贴样例</button><button id="open">导入项目</button><button class="primary" id="save">保存项目</button></div></header>
 <main><div>
-<div class="box"><div class="toolbar"><strong>3D 车身预览</strong><span class="muted">高细节车身 · 拖贴模拟</span><span class="badge" id="lightingtag" style="margin-left:auto">白棚</span></div><div class="toolbar" id="dragcontrols"><select id="model" aria-label="第一代车型"><option value="pro">第一代 SU7 Pro</option><option value="max">第一代 SU7 Max</option></select><button class="primary" id="stickmode" aria-pressed="true">拖贴模式</button><button id="orbitmode" aria-pressed="false">旋转模式</button><button id="upload3d">选图贴到车身</button><button id="zin" aria-label="放大">＋</button><button id="zout" aria-label="缩小">−</button></div><div class="toolbar" id="wingcontrols"><label><input type="checkbox" id="wingenabled"> 装有电动尾翼</label><button id="wingraise">升起尾翼</button><button id="wingpick">单独贴尾翼</button><label>轮毂 <input type="color" class="swatch" id="rimcolor" value="#b1bac4" aria-label="轮毂颜色"></label><select id="rimpreset" aria-label="轮毂预设"><option value="">预设色</option><option value="#b1bac4">原银</option><option value="#31353b">枪灰</option><option value="#272728">亮黑</option><option value="#a07645">古铜</option><option value="#e4e4e0">珍珠白</option></select></div><div class="toolbar" id="lighttools"><strong>灯光</strong><select aria-label="灯光场景" id="lightmode"><option value="studio">白棚</option><option value="day">正午日光</option><option value="warm">暖色夕阳</option><option value="night">夜景</option></select><label>亮度 <input id="brightness" aria-label="灯光亮度" type="range" min="40" max="165" value="100"> <output for="brightness" id="brightnessvalue">100%</output></label></div><div class="stage"><canvas id="three" aria-label="SU7 三维预览"></canvas><span class="state" id="modelstate">第一代 SU7 Pro · 外观参考</span><span class="hint" id="glhint">加载细节模型中，平面编辑可先用。</span></div><div class="toolbar" id="cams"><button data-cam="3d" aria-pressed="true">斜前</button><button data-cam="left">左侧</button><button data-cam="right">右侧</button><button data-cam="top">俯视</button><button data-cam="front">车头</button><button data-cam="rear">车尾</button><button id="shot">保存 3D 截图</button></div></div>
-<div class="box" style="margin-top:12px"><div class="toolbar"><strong>高清平面编辑</strong><span class="muted" id="planstatus">细节视图加载中</span></div><div id="faces" class="toolbar"></div><div class="toolbar"><label><input type="checkbox" id="snap"> 拖动吸附到 10 mm</label><button id="center">定位到车面中线</button><span class="muted">方向键微调 1 mm · Shift＋方向键 10 mm</span></div><div class="planbox"><canvas id="plan" aria-label="高清正投影贴纸编辑"></canvas></div></div>
+<div class="box"><div class="toolbar"><strong>3D 车身预览</strong><span class="muted">高细节车身 · 拖贴模拟</span><span class="badge" id="lightingtag" style="margin-left:auto">白棚</span></div><div class="toolbar" id="dragcontrols"><select id="model" aria-label="第一代车型"><option value="pro">第一代 SU7 Pro</option><option value="max">第一代 SU7 Max</option></select><button class="primary" id="stickmode" aria-pressed="true">拖贴模式</button><button id="orbitmode" aria-pressed="false">旋转模式</button><button id="upload3d">选图贴到车身</button></div><div class="toolbar" id="wingcontrols"><label><input type="checkbox" id="wingenabled"> 装有电动尾翼</label><button id="wingraise">升起尾翼</button><button id="wingpick">单独贴尾翼</button></div><div class="toolbar" id="rimtools"><canvas id="rimmini" width="120" height="120" aria-label="所选轮毂正面示意" role="img"></canvas><div class="rimoptions"><label>轮毂款式 <select id="rimstyle" aria-label="轮毂款式"></select></label><label>轮毂颜色 <input type="color" class="swatch" id="rimcolor" value="#b1bac4" aria-label="轮毂自定义颜色"></label><select id="rimpreset" aria-label="轮毂颜色预设"><option value="stock">款式默认色</option><option value="#b1bac4">原银</option><option value="#505964">枪灰</option><option value="#31353b">曜石黑</option><option value="#a07645">古铜</option><option value="#e4e4e0">珍珠白</option><option value="#776751">钛金</option><option value="">自定义色</option></select><small id="rimspec" class="zoomhelp"></small></div></div><div class="toolbar" id="lighttools"><strong>灯光</strong><select aria-label="灯光场景" id="lightmode"><option value="studio">白棚</option><option value="day">正午日光</option><option value="warm">暖色夕阳</option><option value="night">夜景</option></select><label>亮度 <input id="brightness" aria-label="灯光亮度" type="range" min="40" max="165" value="100"> <output for="brightness" id="brightnessvalue">100%</output></label></div><div class="toolbar"><div class="zoomtools" role="group" aria-label="3D缩放"><button id="zout" aria-label="3D缩小">−</button><output id="zvalue">100%</output><button id="zin" aria-label="3D放大">＋</button><button id="zreset" aria-label="3D还原缩放">还原</button></div><span class="muted zoomhelp">手机双指缩放 · 电脑滚轮缩放</span></div><div class="stage"><canvas id="three" aria-label="SU7 三维预览"></canvas><span class="state" id="modelstate">第一代 SU7 Pro · 外观参考</span><span class="hint" id="glhint">加载细节模型中，平面编辑可先用。</span></div><div class="toolbar" id="cams"><button data-cam="3d" aria-pressed="true">斜前</button><button data-cam="left">左侧</button><button data-cam="right">右侧</button><button data-cam="top">俯视</button><button data-cam="front">车头</button><button data-cam="rear">车尾</button><button id="shot">保存 3D 截图</button></div></div>
+<div class="box" style="margin-top:12px"><div class="toolbar"><strong>高清平面编辑</strong><span class="muted" id="planstatus">细节视图加载中</span></div><div id="faces" class="toolbar"></div><div class="toolbar"><label><input type="checkbox" id="snap"> 拖动吸附到 10 mm</label><button id="center">定位到车面中线</button><span class="muted">方向键微调 1 mm · Shift＋方向键 10 mm</span></div><div class="toolbar"><div class="zoomtools" role="group" aria-label="平面缩放"><button id="pzout" aria-label="平面缩小">−</button><output id="pzvalue">100%</output><button id="pzin" aria-label="平面放大">＋</button><button id="pzreset" aria-label="平面还原缩放">还原</button></div><button id="ppan" aria-pressed="false" disabled>移动视图</button><span class="muted zoomhelp">双指缩放 / 平移 · Ctrl + 滚轮缩放</span></div><div class="planbox"><div class="planview" id="planview"><canvas id="plan" aria-label="高清正投影贴纸编辑"></canvas></div></div></div>
 </div><aside>
 <div class="box pad"><span class="tag">01 / ASSETS</span><h2>图层和车漆</h2><div class="chips"><button class="primary" id="upload">上传贴图</button><input class="swatch" id="paint" type="color" value="#6b9eb6" aria-label="车漆颜色"><button id="duplicate">复制</button><button id="mirror">镜像到另一侧</button></div><div class="list" id="layers"></div><div class="chips" style="margin-top:8px"><button id="cut">抠除纯色底</button><label>强度 <input id="cutlevel" type="range" min="5" max="130" value="42" aria-label="抠图强度"></label><button id="uncut">恢复原图</button></div><p class="note">适用于白底、纯色底。从图片边缘去底；复杂背景建议用透明 PNG。</p><div class="chips" style="margin-top:8px"><button id="up">置前一层</button><button id="down">置后一层</button><button id="remove">删除</button></div><div class="status" role="status" id="status">支持 PNG、JPG、WebP。建议用透明 PNG。</div></div>
 <div class="box pad" id="properties"><span class="tag">02 / CALIBRATE</span><h2>贴纸精确设置</h2><div class="field"><label>名称<input id="lname" maxlength="48"></label><label>车身面<select id="lside"></select></label><label>中心 X（mm）<input id="lx" type="number" step="1"></label><label>中心 Y（mm）<input id="ly" type="number" step="1"></label><label>宽度（mm）<input id="lw" type="number" min="1" max="10000" step="1"></label><label>高度（mm）<input id="lh" type="number" min="1" max="10000" step="1"></label><label>顺时针（°）<input id="lrotation" type="number" step="1"></label><label>不透明度（%）<input id="lopacity" type="number" min="5" max="100" step="1"></label></div><div class="check"><label><input type="checkbox" id="ratio" checked>锁比例</label><label><input type="checkbox" id="lflip">左右翻转</label><label><input type="checkbox" id="llocked">锁定位置</label><label><input type="checkbox" id="lvisible">显示</label></div><div class="muted" id="dpi" style="font-size:12px;margin-bottom:6px"></div><div class="note" id="warning">选择一个图层即可编辑。X/Y 是该视图左上角起算的中心坐标。</div></div>
@@ -3826,6 +3829,7 @@ diffuseColor.rgb=decalOver(diffuseColor.rgb, pp.x>=0.0?texture2D(wrap3,vec2(Z,Y)
     this.uniforms.wrapSize.value.set(L,W,H);
     const R=clamp(H*.252,.21,.52), front=L/2-.975, rear=front-WB, B=this.materials, hp=H/1.455;
     this.uniforms.rimSetup.value.set(front,rear,R);
+    this.rimMounts=[];
     this.shadow.scale.set(L*1.22,W*1.36,1);
     const V=(x,y,z)=>[x*L/2,y*hp,z*W/2];
     // Fastback lower body with flared fenders, rounded prow and tapered haunches.
@@ -3888,20 +3892,7 @@ diffuseColor.rgb=decalOver(diffuseColor.rgb, pp.x>=0.0?texture2D(wrap3,vec2(Z,Y)
       const head=this.sphere(...V(.862,.658,s*.72),L*.052,H*.031,W*.071,B.head);head.rotation.y=-s*.31;head.rotation.z=-.39;
       const lamp=this.sphere(...V(.948,.586,s*.712),L*.025,H*.018,W*.046,B.head);lamp.rotation.y=-s*.62;
       for(const x of [rear,front]){
-        const inward=s*(W*.412), outer=s*(W*.490);
-        const tire=this.mesh(new T.CylinderGeometry(R,R,W*.141,48,1),B.rubber,x,R,inward);tire.rotation.x=Math.PI/2;
-        const bead=this.mesh(new T.TorusGeometry(R*.877,R*.085,12,48),B.rubber,x,R,outer);
-        const rim=this.mesh(new T.CylinderGeometry(R*.808,R*.808,.045,48),B.hub,x,R,outer+s*.012);rim.rotation.x=Math.PI/2;
-        this.mesh(new T.TorusGeometry(R*.776,R*.031,10,48),B.rim,x,R,outer+s*.043);
-        this.mesh(new T.TorusGeometry(R*.59,R*.065,8,34),B.trim,x,R,outer+s*.042);
-        for(let i=0;i<10;i++){
-          const ar=i*Math.PI/5+(i%2)*.1;
-          const spoke=this.mesh(new T.BoxGeometry(R*.102,R*.58,R*.071),B.rim,
-            x+Math.sin(ar)*R*.473,R+Math.cos(ar)*R*.473,outer+s*.048);
-          spoke.rotation.z=-ar;
-        }
-        const hub=this.mesh(new T.CylinderGeometry(R*.188,R*.188,.052,30),B.hub,x,R,outer+s*.055);hub.rotation.x=Math.PI/2;
-        this.sphere(x+R*.47,R+R*.17,outer+s*.036,R*.075,R*.2,R*.038,B.red);
+        this.rimMounts.push({x,y:R,z:s*W*.496,sign:s,width:W*.14,radius:R});
       }
     }
     const tail=[V(-.922,.675,-.87),V(-.981,.663,-.728),V(-.999,.635,-.496),
@@ -3970,18 +3961,18 @@ diffuseColor.rgb=decalOver(diffuseColor.rgb, pp.x>=0.0?texture2D(wrap3,vec2(Z,Y)
       texture.needsUpdate=true;
     }
   }
-  draw({color,dims,layers=[],wing={},rimColor='#b1bac4',lighting='studio',brightness=100,yaw=.50,pitch=.22,zoom=1}={}) {
+  draw({color,dims,layers=[],wing={},rimColor='#b1bac4',rimStyle='sport19',interactive=false,lighting='studio',brightness=100,yaw=.50,pitch=.22,zoom=1}={}) {
     const d={length:clamp(num(dims?.length,4997),2000,8000), width:clamp(num(dims?.width,1963),1000,3000),
       height:clamp(num(dims?.height,1455),800,3000),wheelbase:clamp(num(dims?.wheelbase,3000),1400,6000)};
     d.wheelbase=Math.min(d.wheelbase,d.length-1);
     const k=[...Object.values(d),wing.width,wing.depth].join(':');if(k!==this.shapeKey){this.rebuild(d,wing);this.shapeKey=k;}
     try {this.paint.color.set(color||'#83a9c1');}catch(_){}
-    this.wingBase.color.copy(this.paint.color);this.materials.rim.color.set(rimColor);this.materials.hub.color.copy(this.materials.rim.color).multiplyScalar(.58);
+    this.wingBase.color.copy(this.paint.color);this.setWrapRims?.(rimStyle,rimColor,color);
     this.wingGroup.visible=!!wing.enabled;this.wingGroup.position.y=(this.detailWingY??(.793*d.height/1455))+(wing.raised?.162:0);
     this.wingGroup.rotation.z=wing.raised?.095:0;for(const post of this.wingPosts)post.visible=!this.detailFound&&!!wing.enabled&&!!wing.raised;
     this.updateMaps(layers,d,wing);
     const r=this.canvas.getBoundingClientRect(), ww=Math.max(1,Math.round(r.width)||this.canvas.width), hh=Math.max(1,Math.round(r.height)||this.canvas.height);
-    const px=Math.min(2.5,window.devicePixelRatio||1,2300/ww,1500/hh);
+    const px=interactive?Math.min(.95,window.devicePixelRatio||1,1050/ww,680/hh):Math.min(2.5,window.devicePixelRatio||1,2300/ww,1500/hh);
     if(ww!==this.ww||hh!==this.hh||px!==this.px){
       this.ww=ww;this.hh=hh;this.px=px;
       this.renderer.setPixelRatio(px);this.renderer.setSize(ww,hh,false);
@@ -4001,17 +3992,96 @@ diffuseColor.rgb=decalOver(diffuseColor.rgb, pp.x>=0.0?texture2D(wrap3,vec2(Z,Y)
     this.sun.color.set(main);this.sun.position.set(x,y,z);this.sun.intensity=si*b;this.fill.color.set(back);this.fill.intensity=fi*b;
     this.renderer.setClearColor(bg,1);this.ground.material.color.set(base);this.paint.envMapIntensity=refl*b;this.wingBase.envMapIntensity=refl*b;
     for(const m of this.car.children)if(m.userData.detail&&m.material?.isMeshStandardMaterial)m.material.envMapIntensity=refl*b;
-    this.renderer.render(this.scene,this.camera);
+    const hidden=interactive?this.car.children.filter(m=>m.visible&&m.userData.interior):[];
+    for(const m of hidden)m.visible=false;
+    try{this.renderer.render(this.scene,this.camera)}finally{for(const m of hidden)m.visible=true}
     return true;
   }
 }
 window.CarPreview=CarPreview;
 })();
+</script><script>'use strict';
+(() => {
+const T=window.THREE, P=CarPreview.prototype, angle=2*Math.PI;
+const styles={
+ 'aero19': {name:'19″ 低风阻',size:19,design:'aero',stock:'#a6b0ba',spec:'245/45 R19 · 米其林 e·Primacy'},
+ 'sport19':{name:'19″ 运动',size:19,design:'seven',stock:'#838b94',spec:'245/45 R19 · 普利司通 TURANZA 6'},
+ 'plum20': {name:'20″ 梅花',size:20,design:'petal',stock:'#a6b0ba',spec:'前 245/40 R20 · 后 265/40 R20（首代 Max）'},
+ 'sport21':{name:'21″ 运动',size:21,design:'split',stock:'#353b43',spec:'前 245/35 R21 · 后 265/35 R21（首代 Max）'},
+ 'n-diamond19': {name:'19″ 钻石',size:19,design:'diamond',stock:'#a5acb5'},
+ 'n-rice20':    {name:'20″ 米型',size:20,design:'rice',stock:'#a5acb5'},
+ 'n-plum20':    {name:'20″ 梅花',size:20,design:'newpetal',stock:'#898f98'},
+ 'n-blade20':   {name:'20″ 锋刃',size:20,design:'blade',stock:'#a5acb5',note:'新一代仅标准版、Pro 可选'},
+ 'n-sport21':   {name:'21″ 运动',size:21,design:'five',stock:'#323840'},
+ 'n-forged21':  {name:'21″ 双层锻造梅花',size:21,design:'forged',stock:'#9ea7b4'}
+};
+window.WrapRimStyles=styles;
+// Each contour is [radius, angle offset] in local wheel coordinates.
+const profiles={
+ aero:[5,[[[.18,-.15],[.45,-.31],[.93,-.44],[.95,.37],[.48,.29],[.18,.13]]],[[[.53,-.23],[.91,-.34],[.91,-.17],[.57,-.08]]]],
+ seven:[7,[[[.18,-.23],[.52,-.15],[.98,-.10],[.98,.08],[.57,.11],[.18,.23]]]],
+ petal:[5,[[[.17,-.29],[.43,-.49],[.74,-.39],[.97,-.22],[.97,.22],[.74,.39],[.43,.49],[.17,.29]]]],
+ split:[5,[[[.18,-.29],[.57,-.22],[.98,-.43],[.99,-.31],[.54,-.03],[.99,.31],[.98,.43],[.57,.22],[.18,.29]]]],
+ diamond:[5,[[[.18,-.2],[.45,-.35],[.91,-.49],[.98,-.19],[.95,.12],[.62,.42],[.37,.25],[.18,.18]]],[[[.60,-.29],[.89,-.38],[.94,-.16],[.79,.07],[.58,.03]]]],
+ rice:[4,[[[.15,-.28],[.55,-.15],[.98,-.15],[.99,.14],[.47,.17],[.15,.29]],[[.35,.67],[.98,.73],[.98,.82],[.34,.92]]],[[[.79,.25],[.97,.23],[.97,.59],[.84,.52]]]],
+ newpetal:[5,[[[.17,-.30],[.38,-.39],[.68,-.34],[.98,-.23],[.98,.23],[.68,.34],[.38,.39],[.17,.30]]],[[[.42,-.22],[.93,-.12],[.93,-.02],[.46,-.06]]]],
+ blade:[5,[[[.20,-.29],[.49,-.40],[.96,-.51],[.98,-.02],[.75,.13],[.47,.30],[.20,.20]]],[[[.55,-.19],[.93,-.34],[.92,-.14],[.65,.05]]]],
+ five:[5,[[[.18,-.22],[.58,-.19],[.99,-.25],[.99,.18],[.62,.13],[.18,.22]]]],
+ forged:[5,[[[.19,-.30],[.45,-.43],[.94,-.43],[.99,-.30],[.59,-.08],[.99,.28],[.96,.41],[.45,.39],[.19,.28]]],[[[.26,-.2],[.56,-.22],[.94,-.35],[.95,-.28],[.57,-.1],[.27,-.08]],[[.24,.07],[.72,.12],[.94,.28],[.93,.35],[.62,.23],[.24,.18]]]]
+};
+function contours(style,acc=false){
+ const [n,base,secondary]=profiles[style.design];
+ return Array.from({length:n},(_,i)=>(acc?secondary||[]:base).map(poly=>poly.map(([rad,a])=>[rad*Math.cos(i*angle/n+a+Math.PI/2),rad*Math.sin(i*angle/n+a+Math.PI/2)]))).flat();
+}
+function face(c,r,key,col,paint){
+ const style=styles[key]||styles.sport19;const disk=(rad,fill)=>{c.beginPath();c.arc(0,0,rad*r,0,angle);c.fillStyle=fill;c.fill()};
+ disk(1.025,'#252b33');disk(1,col);disk(.94,'#161b21');disk(.75,'#4e545a');disk(.68,'#3e444a');
+ for(const acc of [false,true]){
+  c.fillStyle=acc?(style.design==='rice'?paint:'#5f6872'):col;
+  for(const ps of contours(style,acc)){c.beginPath();for(let j=0;j<ps.length;j++){const [x,y]=ps[j];if(j)c.lineTo(x*r,-y*r);else c.moveTo(x*r,-y*r)}c.closePath();c.fill()}
+ }
+ disk(.24,col);disk(.126,'#303744');
+ for(let i=0;i<5;i++){const a=i*angle/5;c.save();c.translate(.18*r*Math.cos(a),.18*r*Math.sin(a));disk(.024,'#22262a');c.restore()}
+}
+window.WrapRimFace=face;
+P.setWrapRims=function(key,color,paint){
+ const style=styles[key]||styles.sport19;
+ if(!this.rimCoat){
+  const mat=(color,roughness,metalness)=>new T.MeshStandardMaterial({color,roughness,metalness});
+  this.rimCoat={metal:mat(style.stock,.30,.64),accent:mat('#697384',.38,.46),rubber:mat('#171a20',.90,.02),inside:mat('#282c32',.54,.19),rotor:mat('#707780',.49,.38),cap:mat('#343b42',.42,.28),caliper:mat('#c68d17',.34,.35)};
+ }
+ const m=this.rimCoat;m.metal.color.set(color||style.stock);
+ m.accent.color.set(style.design==='rice'?(paint||'#6b9eb6'):style.design==='forged'?'#939da8':'#576371');
+ if(this.rimGroup?.parent===this.car&&this.rimStyle===style)return;
+ if(this.rimGroup?.parent===this.car){this.rimGroup.traverse(o=>o.geometry?.dispose());this.rimGroup.removeFromParent()}
+ const all=this.rimGroup=new T.Group();this.rimStyle=style;this.car.add(all);
+ for(const a of this.rimMounts||[]){
+  const outer=new T.Group();all.add(outer);outer.position.set(a.x,a.y,a.z);
+  if(a.sign<0)outer.rotation.y=Math.PI;
+  const w=a.width*(a.x<0&&style.size>19?1.065:1),t=a.radius, r=t*(style.size*25.4/2)/361.35;
+  const add=(geo,mat,z=0)=>{const o=new T.Mesh(geo,mat);o.position.z=z;outer.add(o);return o};
+  const profile=[[r*.99,-w],[t*.91,-w],[t*.978,-w*.89],[t,-w*.75],[t,-w*.28],[t*.984,-w*.17],[t*.931,-w*.09],[r*1.03,-w*.045],[r*.992,-w*.05],[r*.99,-w]].map(([x,y])=>new T.Vector2(x,y));
+  add(new T.LatheGeometry(profile,48),m.rubber).rotation.x=Math.PI/2;
+  const disk=(rad,dep,mat,z)=>{const obj=add(new T.CylinderGeometry(rad,rad,dep,40),mat,z);obj.rotation.x=Math.PI/2;return obj};
+  const ring=(rad,tube,mat,z)=>add(new T.TorusGeometry(rad,tube,8,48),mat,z);
+  disk(r*.955,.022,m.inside,-w*.48);disk(r*.738,.012,m.rotor,-w*.27);ring(r*.68,r*.014,m.inside,-w*.24);
+  const cal=add(new T.BoxGeometry(r*.19,r*.49,.041),m.caliper,-w*.19);cal.position.x=.56*r;cal.rotation.z=.38;
+  ring(r*.976,r*.033,m.metal,-w*.045);ring(r*.92,r*.014,m.accent,-w*.055);
+  for(const acc of [false,true]){
+   const polygons=contours(style,acc);
+   if(!polygons.length)continue;
+   const shapes=polygons.map(ps=>{const s=new T.Shape();ps.forEach(([x,y],i)=>i?s.lineTo(r*x,r*y):s.moveTo(r*x,r*y));s.closePath();return s});
+   add(new T.ExtrudeGeometry(shapes,{depth:r*.08,bevelEnabled:true,bevelSegments:1,steps:1,bevelSize:r*.011,bevelThickness:r*.012}),acc?m.accent:m.metal,(-.143+(acc?.03:0))*r);
+  }
+  disk(r*.25,r*.085,m.metal,-.062*r);disk(r*.136,r*.042,m.cap,-.019*r);
+ }
+};
+})();
 </script><script>window.WrapWingIndices=[142,143,144,145,146,147,145,147,148,146,149,150,146,150,151,152,153,154,152,154,155,156,157,158,156,158,159,160,161,162,160,162,163,164,165,166,164,166,167,168,169,170,168,170,171,172,173,169,172,169,174,175,176,177,175,177,178,179,180,181,179,181,182,183,184,185,183,185,186,187,188,189,187,189,190,191,192,193,191,193,194,179,195,196,179,196,180,187,197,198,187,198,188,190,189,199,190,199,200,201,202,203,201,203,204,195,200,199,195,199,196,147,146,151,147,151,205,182,181,206,182,206,207,191,207,206,191,206,192,208,194,193,208,193,209,208,209,210,208,210,211,212,213,214,212,214,215,216,217,218,216,218,219,220,221,222,220,222,223,155,224,225,155,225,152,152,225,226,152,226,227,228,229,230,228,230,231,232,233,234,232,234,235,236,237,238,236,238,239,240,241,242,240,242,243,244,245,246,244,246,247,248,249,250,248,250,251,252,253,254,252,254,255,256,257,258,256,258,259,260,261,262,260,262,263,264,265,266,264,266,267,268,269,270,268,270,271,272,273,274,272,274,275,275,276,264,275,264,272,267,277,272,267,272,264,265,278,279,265,279,266,242,280,281,242,281,282,267,266,283,267,283,284,277,285,273,277,273,272,286,287,288,286,288,289,289,288,290,289,290,224,224,290,291,224,291,225,225,291,201,225,201,226,292,293,294,292,294,295,270,296,241,270,241,240,286,274,273,297,298,276,297,276,275,299,300,301,299,301,302,303,304,305,303,305,306,307,308,309,307,309,261,262,261,309,247,310,232,247,232,244,311,292,295,311,295,312,251,250,313,251,313,314,314,315,316,314,316,317,318,317,319,318,319,153,153,319,320,153,320,154,154,320,307,154,307,261,309,321,322,309,322,262,322,323,297,322,297,324,161,256,259,161,259,162,276,325,265,276,265,264,326,327,328,326,328,329,327,326,330,327,330,331,284,283,332,284,332,333,246,245,237,246,237,236,334,335,336,334,336,337,338,339,340,338,340,341,342,288,287,285,277,343,343,284,333,332,283,331,281,280,344,281,344,345,327,346,328,347,279,278,278,265,325,325,276,298,298,297,323,323,322,321,321,309,308,308,307,348,314,313,349,314,349,315,217,350,351,217,351,218,352,353,354,352,354,355,356,357,149,356,149,358,359,252,255,359,255,360,361,359,360,361,360,362,363,361,362,363,362,364,365,366,221,365,221,220,175,178,184,175,184,183,223,222,367,223,367,368,368,367,369,368,369,370,295,294,371,295,371,372,358,149,146,358,146,145,247,246,373,247,373,374,231,230,339,231,339,338,221,375,376,221,376,222,377,378,379,377,379,380,374,373,381,374,381,382,383,299,384,383,384,385,366,365,386,366,386,387,388,389,390,388,390,387,390,356,375,390,375,366,222,376,391,222,391,367,391,145,148,391,148,392,205,151,393,205,393,394,221,366,375,395,176,175,395,175,396,366,387,390,227,318,153,227,153,152,317,316,397,317,397,319,388,387,398,399,381,373,257,400,401,257,401,258,290,402,403,290,403,291,251,314,317,251,317,318,312,295,372,312,372,404,405,312,404,405,404,310,374,405,310,374,310,247,373,246,236,373,236,399,406,407,408,406,408,409,352,410,388,352,388,398,213,411,412,213,412,214,376,358,145,376,145,391,350,413,414,350,414,351,356,390,389,389,388,410,410,352,355,415,355,354,352,398,353,399,236,239,324,297,275,324,275,274,243,242,282,243,282,416,248,251,318,248,318,227,404,372,228,404,228,233,310,404,233,310,233,232,155,154,261,155,261,260,395,415,385,395,385,417,262,322,324,262,324,263,237,418,419,237,419,238,420,421,422,420,422,423,400,216,219,400,219,401,364,424,425,364,425,363,355,396,426,355,426,410,410,426,427,410,427,389,389,427,357,389,357,356,375,356,358,375,358,376,428,429,430,428,430,431,149,357,432,149,432,150,385,415,383,354,353,433,165,160,163,165,163,166,239,238,434,424,420,423,424,423,425,274,286,263,274,263,324,263,286,289,263,289,260,327,331,283,327,283,346,226,201,204,226,204,435,244,232,235,244,235,436,436,437,245,436,245,244,245,437,418,245,418,237,418,268,271,418,271,419,243,305,304,243,304,240,419,271,304,419,304,303,421,438,439,421,439,422,353,440,441,353,441,433,354,433,383,354,383,415,260,289,224,260,224,155,273,285,287,273,287,286,271,270,240,271,240,304,395,377,380,395,380,176,396,175,183,396,183,426,426,183,186,426,186,427,357,427,186,357,186,432,384,299,302,384,302,442,176,380,443,176,443,177,147,205,444,147,444,445,266,279,346,266,346,283,446,311,312,446,312,405,157,385,384,383,433,299,434,303,306,268,418,437,233,228,231,233,231,234,372,371,229,372,229,228,234,231,338,234,338,447,235,234,447,235,447,335,436,235,335,436,335,334,334,448,437,334,437,436,284,343,277,284,277,267,238,419,303,238,303,434,382,446,405,382,405,374,416,449,305,416,305,243,438,450,451,438,451,439,433,441,300,433,300,299,415,395,396,415,396,355,157,384,442,157,442,158,320,452,348,320,348,307,378,453,454,378,454,379,380,406,409,380,409,443,227,226,435,227,435,248,291,403,202,291,202,201,367,391,392,367,392,369,432,186,185,432,185,455,150,432,455,150,455,456,151,150,456,151,456,393,411,211,210,411,210,412,205,394,457,205,457,444,398,458,440,398,440,353,288,342,402,288,402,290,335,447,459,335,459,336,319,397,452,319,452,320,306,305,449,449,416,460,346,279,347,346,347,328,282,281,461,462,174,169,462,169,168,280,242,463,464,241,296,296,270,269,417,385,157,417,157,156,448,334,337,431,430,169,431,169,173,447,338,341,447,341,459,387,386,458,387,458,398,268,437,448,268,448,269,241,464,463,241,463,242,461,281,345,461,345,465,282,461,460,282,460,416,450,466,467,450,467,451,468,469,429,468,429,428,5722,5723,414,5722,414,413,5724,5725,230,5724,230,229,5726,5727,435,5726,435,204,5728,5726,204,5728,204,203,5729,5730,254,5729,254,253,5731,5732,294,5731,294,293,5733,5734,369,5733,369,392,5732,5735,371,5732,371,294,5736,5733,392,5736,392,148,5735,5724,229,5735,229,371,5737,5736,148,5737,148,147,5727,249,248,5727,248,435,5725,5738,339,5725,339,230,5738,5739,340,5738,340,339,5734,5740,370,5734,370,369,5766,5767,5768,5769,5770,5771,5769,5771,5772,5772,5773,5774,5772,5774,5775,5776,5777,5778,5776,5778,5779,5780,5781,5782,5780,5782,5783,5784,5785,5786,5784,5786,5787,5788,5789,5790,5788,5790,5791,5792,5793,5794,5792,5794,5795,5796,5797,5795,5796,5795,5798,5799,5800,5801,5799,5801,5802,5803,5804,5805,5803,5805,5806,5807,5808,5809,5807,5809,5810,5811,5812,5813,5811,5813,5814,5815,5816,5817,5815,5817,5818,5803,5806,5819,5803,5819,5820,5811,5814,198,5811,198,197,5812,5821,5822,5812,5822,5813,5823,5824,5825,5823,5825,5826,5820,5819,5822,5820,5822,5821,5771,5827,5773,5771,5773,5772,5804,5828,5829,5804,5829,5805,5815,5818,5829,5815,5829,5828,5830,5831,5817,5830,5817,5816,5830,5832,5833,5830,5833,5831,5834,5835,5836,5834,5836,5837,5838,5839,5840,5838,5840,5841,5842,5843,5844,5842,5844,5845,5777,5776,5846,5777,5846,5847,5776,5848,5849,5776,5849,5846,5850,5851,5852,5850,5852,5853,5854,5855,5856,5854,5856,5857,5858,5859,5860,5858,5860,5861,5862,5863,5864,5862,5864,5865,5866,5867,5868,5866,5868,5869,5870,5871,250,5870,250,249,5872,5873,5874,5872,5874,5875,5876,5877,5878,5876,5878,5879,5880,5881,5882,5880,5882,5883,5884,5885,5886,5884,5886,5887,5888,5889,5890,5888,5890,5891,5892,5893,5894,5892,5894,5895,5893,5892,5884,5893,5884,5896,5885,5884,5892,5885,5892,5897,5887,5886,5898,5887,5898,5899,5864,5900,5901,5864,5901,5902,5885,5903,5904,5885,5904,5886,5897,5892,5895,5897,5895,5905,5906,5907,5908,5906,5908,5909,5907,5847,5910,5907,5910,5908,5847,5846,5911,5847,5911,5910,5846,5849,5823,5846,5823,5911,5912,5913,5914,5912,5914,5915,5890,5862,5865,5890,5865,5916,5906,5895,5894,5917,5893,5896,5917,5896,5918,5919,5920,5921,5919,5921,5922,5923,5924,5925,5923,5925,5926,5927,5883,5928,5927,5928,5929,5882,5928,5883,5867,5866,5854,5867,5854,5930,5931,5932,5913,5931,5913,5912,5871,5933,313,5871,313,250,5933,5934,5935,5933,5935,5936,5937,5779,5938,5937,5938,5934,5779,5778,5939,5779,5939,5938,5778,5883,5927,5778,5927,5939,5928,5882,5940,5928,5940,5941,5940,5942,5917,5940,5917,5943,5787,5786,5877,5787,5877,5876,5896,5884,5887,5896,5887,5944,5945,5946,5947,5945,5947,5948,5948,5949,5950,5948,5950,5945,5903,5951,5952,5903,5952,5904,5868,5858,5861,5868,5861,5869,5953,5954,5955,5953,5955,5956,5957,5958,5959,5957,5959,5960,5961,5909,5908,5905,5962,5897,5962,5951,5903,5952,5949,5904,5901,5963,5964,5901,5964,5902,5948,5947,5965,5966,5899,5898,5899,5944,5887,5944,5918,5896,5918,5943,5917,5943,5941,5940,5941,5929,5928,5929,5967,5927,5933,5936,349,5933,349,313,5841,5840,5968,5841,5968,5969,5970,5971,5972,5970,5972,5973,5974,5975,5775,5974,5775,5976,5977,5978,5873,5977,5873,5872,5979,5980,5978,5979,5978,5977,5981,5982,5980,5981,5980,5979,5983,5842,5845,5983,5845,5984,5799,5807,5810,5799,5810,5800,5843,5985,5986,5843,5986,5844,5985,5987,5988,5985,5988,5986,5913,5989,5990,5913,5990,5914,5975,5769,5772,5975,5772,5775,5867,5991,5992,5867,5992,5868,5851,5957,5960,5851,5960,5852,5845,5844,5993,5845,5993,5994,5995,5996,5997,5995,5997,5998,5991,5999,6000,5991,6000,5992,6001,6002,6003,6001,6003,5919,5984,6004,6005,5984,6005,5983,6006,6004,6007,6006,6007,6008,6007,5984,5994,6007,5994,5974,5844,5986,6009,5844,6009,5993,6009,6010,5770,6009,5770,5769,5827,6011,6012,5827,6012,5773,5845,5994,5984,6013,6014,5799,6013,5799,5802,5984,6007,6004,5848,5776,5779,5848,5779,5937,5934,5938,6015,5934,6015,5935,6006,6016,6004,6017,5992,6000,5879,5878,6018,5879,6018,6019,5910,5911,6020,5910,6020,6021,5871,5937,5934,5871,5934,5933,5932,6022,5989,5932,5989,5913,6023,5930,6022,6023,6022,5932,5991,5867,5930,5991,5930,6023,5992,6017,5858,5992,5858,5868,6024,6025,6026,6024,6026,6027,5970,6016,6006,5970,6006,6028,5837,5836,6029,5837,6029,6030,5993,6009,5769,5993,5769,5975,5969,5968,6031,5969,6031,6032,5974,6008,6007,6008,6028,6006,6028,5971,5970,6033,5972,5971,5970,5973,6016,6017,5859,5858,5942,5894,5893,5942,5893,5917,5863,6034,5900,5863,5900,5864,5870,5848,5937,5870,5937,5871,6022,5857,5850,6022,5850,5989,5930,5854,5857,5930,5857,6022,5777,5880,5883,5777,5883,5778,6013,6035,6002,6013,6002,6033,5882,5881,5942,5882,5942,5940,5861,5860,6036,5861,6036,6037,6038,6039,6040,6038,6040,6041,6019,6018,5839,6019,5839,5838,5982,5981,6042,5982,6042,6043,5971,6028,6044,5971,6044,6014,6028,6008,6045,6028,6045,6044,6008,5974,5976,6008,5976,6045,5994,5993,5975,5994,5975,5974,6046,6047,6048,6046,6048,6049,5775,5774,6050,5775,6050,5976,6002,6001,6033,5972,6051,5973,5791,5790,5785,5791,5785,5784,5859,6052,5860,6043,6042,6039,6043,6039,6038,5894,5942,5881,5894,5881,5906,5881,5880,5907,5881,5907,5906,5948,5965,5904,5948,5904,5949,5849,6053,5824,5849,5824,5823,5866,6054,5855,5866,5855,5854,6054,5866,5869,6054,5869,6055,5869,5861,6037,5869,6037,6055,6037,6036,5889,6037,5889,5888,5863,5862,5926,5863,5926,5925,6036,5923,5926,6036,5926,5889,6041,6040,6056,6041,6056,6057,5973,6051,6058,5973,6058,6059,5972,6033,6001,5972,6001,6051,5880,5777,5847,5880,5847,5907,5895,5906,5909,5895,5909,5905,5889,5926,5862,5889,5862,5890,6013,5802,5996,6013,5996,5995,6014,6044,5807,6014,5807,5799,6044,6045,5808,6044,5808,5807,5976,6050,5808,5976,5808,6045,6003,6060,5920,6003,5920,5919,5802,5801,6061,5802,6061,5996,5771,445,444,5771,444,5827,5886,5904,5965,5886,5965,5898,6062,6023,5932,6062,5932,5931,5783,6003,6002,6001,5919,6051,6052,5924,5923,5888,6055,6037,5857,5856,5851,5857,5851,5850,5989,5850,5853,5989,5853,5990,5856,6063,5957,5856,5957,5851,5855,5956,6063,5855,6063,5856,6054,5953,5956,6054,5956,5855,5953,6054,6055,5953,6055,6064,5903,5885,5897,5903,5897,5962,5860,6052,5923,5860,5923,6036,5999,5991,6023,5999,6023,6062,6034,5863,5925,6034,5925,6065,6057,6056,6066,6057,6066,6067,6051,5919,5922,6051,5922,6058,6033,5971,6014,6033,6014,6013,5783,5782,6060,5783,6060,6003,5939,5927,5967,5939,5967,6068,5998,5997,6069,5998,6069,6070,5996,6061,6025,5996,6025,6024,5848,5870,6053,5848,6053,5849,5911,5823,5826,5911,5826,6020,5986,5988,6010,5986,6010,6009,6050,6071,5809,6050,5809,5808,5774,6072,6071,5774,6071,6050,5773,6012,6072,5773,6072,5774,6030,6029,5833,6030,5833,5832,5827,444,457,5827,457,6011,6016,5973,6059,6016,6059,6073,5908,5910,6021,5908,6021,5961,5956,5955,6074,5956,6074,6063,5938,5939,6068,5938,6068,6015,5924,6065,5925,6065,6075,6034,5965,5947,5966,5965,5966,5898,5900,6076,5901,6077,5792,5795,6077,5795,5797,5902,6078,5864,6079,5916,5865,5916,5891,5890,6035,5780,5783,6035,5783,6002,6064,5954,5953,6047,5798,5795,6047,5795,6048,6063,6074,5958,6063,5958,5957,6004,6016,6073,6004,6073,6005,5888,5891,6064,5888,6064,6055,5865,5864,6078,5865,6078,6079,6076,6080,5963,6076,5963,5901,5900,6034,6075,5900,6075,6076,6067,6066,6081,6067,6081,6082,6083,6046,6049,6083,6049,6084,5722,6032,6031,5722,6031,5723,5724,5853,5852,5724,5852,5725,5726,5824,6053,5726,6053,5727,5728,5825,5824,5728,5824,5726,5729,5875,5874,5729,5874,5730,5731,5915,5914,5731,5914,5732,5733,6010,5988,5733,5988,5734,5732,5914,5990,5732,5990,5735,5736,5770,6010,5736,6010,5733,5735,5990,5853,5735,5853,5724,5737,5771,5770,5737,5770,5736,5727,6053,5870,5727,5870,249,5725,5852,5960,5725,5960,5738,5738,5960,5959,5738,5959,5739,5734,5988,5987,5734,5987,5740];</script><script>'use strict';
 /* Body shape: s1657270997, Sketchfab SU7, CC BY 4.0. See the credits panel. */
 (() => {
 const P=CarPreview.prototype, THREE=window.THREE;
-const originalRebuild=P.rebuild, originalDraw=P.draw;
+const originalRebuild=P.rebuild;
 P.rebuild=function(d,wing){
  originalRebuild.call(this,d,wing);
  if(!this.detailSrc)return;
@@ -4026,7 +4096,7 @@ P.rebuild=function(d,wing){
  for(const mesh of old) if(mesh!==this.wingGroup&&!mesh.userData.wingPost){this.car.remove(mesh);mesh.geometry?.dispose()}
  // Preserve separate glass, lights, trim, tyres and door seams from this model.
  raw.updateMatrixWorld(true);const inside=/interior|inside/i;
- this.detailWheelMats=[];
+ 
  raw.traverse(m=>{
   if(!m.isMesh)return;
   const geom=m.geometry.clone().applyMatrix4(new T.Matrix4().multiplyMatrices(norm,m.matrixWorld));geom.computeBoundingBox();
@@ -4051,7 +4121,13 @@ P.rebuild=function(d,wing){
   if(mat.name==='Car_body'){
     mat=this.paint;
   } else if(/Wheel_ALL/i.test(mat.name)){
-    mat=mat.clone();this.detailWheelMats.push({mat,original:mat.color.clone()});
+    const mounts=new Map(),ps=geom.getAttribute('position');
+    for(let i=0;i<ps.count;i++){const v=new T.Vector3().fromBufferAttribute(ps,i),k=(v.x>0?2:0)+(v.z>0?1:0);if(!mounts.has(k))mounts.set(k,new T.Box3());mounts.get(k).expandByPoint(v)}
+    if(mounts.size===4)this.rimMounts=[...mounts.values()].map(b=>{
+      const p=b.getCenter(new T.Vector3()), k=b.getSize(new T.Vector3()), sign=Math.sign(p.z);
+      return {x:p.x,y:p.y,z:sign>0?b.max.z:b.min.z,sign,width:k.z,radius:k.y/2};
+    });
+    geom.dispose();return;
   } else if(mat.name==='Car_window'){
     mat=mat.clone();mat.transparent=true;mat.opacity=.85;if('transmission'in mat)mat.transmission=0;mat.depthWrite=false;
   }
@@ -4061,31 +4137,6 @@ P.rebuild=function(d,wing){
  });
  this.uniforms.rimSetup.value.set(100,102,0); // tyre openings are native to the GLTF
  this.detailFound=true;
-};
-P.draw=function(o){
- const r=originalDraw.call(this,o);
- for(const {mat,original} of this.detailWheelMats||[]){
-  const q=new THREE.Color(o.rimColor||'#b1bac4');
-  if(!mat.userData.wrapTone||!q.equals(mat.userData.wrapTone)){
-    // Original car has a single wheel atlas (tyres, spokes and brake parts).
-    // Tint brighter, low-saturation areas while keeping rubber and brake detail.
-    if(!mat.userData.wrapTone){
-      const u=mat.userData.wrapTint={value:q.clone()};
-      mat.onBeforeCompile=s=>{
-         s.uniforms.wrapWheelTint=u;
-         s.fragmentShader='uniform vec3 wrapWheelTint;\n'+s.fragmentShader.replace('#include <map_fragment>',`#include <map_fragment>
-           float luma=dot(diffuseColor.rgb,vec3(.2126,.7152,.0722));
-           float sat=max(diffuseColor.r,max(diffuseColor.g,diffuseColor.b))-min(diffuseColor.r,min(diffuseColor.g,diffuseColor.b));
-           float isSpoke=smoothstep(.13,.37,luma)*(1.-smoothstep(.06,.20,sat));
-           diffuseColor.rgb=mix(diffuseColor.rgb,min(vec3(1.),diffuseColor.rgb*wrapWheelTint/vec3(.44,.49,.55)),isSpoke);`);
-      };
-      mat.customProgramCacheKey=()=> 'su7-detail-wheel-v1';mat.needsUpdate=true;
-    }else mat.userData.wrapTint.value.copy(q);
-    mat.userData.wrapTone=q;mat.color.copy(original);
-    this.renderer.render(this.scene,this.camera);
-  }
- }
- return r;
 };
 P.projectDetail=function(side,width,height,W,H,{transparent=false,quality='hi'}={}){
  if(!this.detailFound)return null;
@@ -4298,7 +4349,7 @@ const $=id=>document.getElementById(id),faces={left:'左侧',right:'右侧',top:
 const MODELS={pro:{label:'第一代 SU7 Pro',height:1455},max:{label:'第一代 SU7 Max',height:1440}},originals=new WeakMap();
 const LIGHTS={studio:'白棚',day:'正午日光',warm:'暖色夕阳',night:'夜景'};
 const WING0={enabled:false,raised:false,width:1354,depth:305,measured:false};
-let S={model:'max',lighting:'studio',brightness:100,wing:{...WING0,enabled:true},rimColor:'#b1bac4',dims:{...D0,height:1440},color:'#6b9eb6',layers:[],selected:null,modelLabel:'第一代 SU7 Max'},side='left',yaw=.53,pitch=.27,zoom=1,car,planMap,dirty=false;
+let S={model:'max',lighting:'studio',brightness:100,wing:{...WING0,enabled:true},rimColor:null,rimStyle:'sport19',dims:{...D0,height:1440},color:'#6b9eb6',layers:[],selected:null,modelLabel:'第一代 SU7 Max'},side='left',yaw=.53,pitch=.27,zoom=1,car,planMap,dirty=false;
 const flatFallback={}, canvas=$('plan'), curr=()=>S.layers.find(l=>l.id===S.selected), say=t=>$('status').textContent=t, newId=()=>globalThis.crypto?.randomUUID?.()||Math.random().toString(36).slice(2)+Date.now(), clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const shape=(v,d=S.dims)=>v==='wing'?[S.wing.width,S.wing.depth]:v==='top'?[d.length,d.width]:v==='front'||v==='rear'?[d.width,d.height]:[d.length,d.height];
 function path(c,fn,fill,stroke='#273c49',width=2){c.beginPath();fn(c);c.closePath();if(fill){c.fillStyle=fill;c.fill()}if(stroke){c.strokeStyle=stroke;c.lineWidth=width;c.stroke()}}
@@ -4357,6 +4408,10 @@ function renderPlan(v,opts={}){
  }
  if(frame){
    c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';c.drawImage(frame,pad,pad,vw,vh);
+   if(kind==='reference'&&(v==='left'||v==='right')){
+     const points=v==='left'?[.21831,.79765]:[.21452,.79719], r=(S.rimStyle.endsWith('19')?242:S.rimStyle.endsWith('20')?254:267)*S.dims.length/4997*scale;
+     for(const u of points){c.save();c.translate(pad+vw*u,pad+vh*.7489);WrapRimFace(c,r,S.rimStyle,currentRimColor(),S.color);c.restore()}
+   }
    if(kind==='reference'){
      const lc=document.createElement('canvas');lc.width=vw;lc.height=vh;
      const ctx=lc.getContext('2d');ctx.setTransform(scale,0,0,scale,0,0);
@@ -4383,14 +4438,16 @@ function renderPlan(v,opts={}){
 }
 let flatKey='',imageRev=0,cachedView=null;
 function drawPlan(){
- const l=curr(),k=JSON.stringify([side,S.dims,S.color,S.rimColor,S.wing,S.brightness,S.lighting,S.selected,imageRev,!!car?.detailFound,Object.keys(flatFallback).length,S.layers.map(({id,side,x,y,w,h,rotation,opacity,flip,visible})=>[id,side,x,y,w,h,rotation,opacity,flip,visible])]);
+ if(viewFace!==side){viewFace=side;resetFlat()}
+ const l=curr(),k=JSON.stringify([side,S.dims,S.color,S.rimColor,S.rimStyle,S.wing,S.brightness,S.lighting,S.selected,imageRev,!!car?.detailFound,Object.keys(flatFallback).length,S.layers.map(({id,side,x,y,w,h,rotation,opacity,flip,visible})=>[id,side,x,y,w,h,rotation,opacity,flip,visible])]);
  if(k===flatKey&&cachedView)return;
  if(!l&&!S.layers.length&&canvas.width===0)return;
  const p=renderPlan(side,{editor:true,live:!!dragging||gesture?.type==='stick'});
  flatKey=k;cachedView=p;canvas.dataset.render=p.dataset.render;canvas.width=p.width;canvas.height=p.height;canvas.getContext('2d').drawImage(p,0,0);
  $('planstatus').textContent=p.dataset.render==='detail'?'同一细节车模的正投影':p.dataset.render==='reference'?'高清底图模式 · 可定位贴纸':'细节视图加载中';
 }
-function redraw(){if(dirty)return;dirty=true;requestAnimationFrame(()=>{dirty=false;if(car)try{car.draw({...S,yaw,pitch,zoom})}catch(e){$('glhint').textContent='3D 渲染不可用，平面编辑与图纸仍可使用';console.warn(e);car=null}drawPlan()})}
+let zoomActive=false, zoomTimer=0;
+function redraw(){if(dirty)return;dirty=true;requestAnimationFrame(()=>{dirty=false;renderZoom3D();if(car)try{car.draw({...S,rimColor:currentRimColor(),yaw,pitch,zoom,interactive:zoomActive||gesture?.type==='orbit'})}catch(e){$('glhint').textContent='3D 渲染不可用，平面编辑与图纸仍可使用';console.warn(e);car=null}drawPlan()})}
 function update(){
  document.querySelectorAll('#faces button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.face===side));
  $('layers').replaceChildren(...(S.layers.length?S.layers.map((l,i)=>{const b=document.createElement('button');b.type='button';b.className='layer';b.textContent=(i+1)+' · '+faces[l.side]+' · '+l.name+(l.visible===false?'（隐藏）':'');b.setAttribute('aria-pressed',String(l.id===S.selected));b.onclick=()=>{S.selected=l.id;side=l.side;update()};return b}):[Object.assign(document.createElement('small'),{textContent:'还没有贴图。上传图片，或打开试贴样例。'})]));
@@ -4398,7 +4455,7 @@ function update(){
  for(const k of ['name','side','x','y','w','h','rotation','opacity']){const el=$('l'+k);el.disabled=!l||(l.locked&&['side','x','y','w','h','rotation'].includes(k));el.value=l?(k==='opacity'?Math.round(l[k]*100):l[k]):''}
  for(const k of ['flip','locked','visible']){const el=$('l'+k);el.disabled=!l||(k==='flip'&&l.locked);el.checked=Boolean(l&&(k==='visible'?l.visible!==false:l[k]))}
  for(const id of ['duplicate','mirror','remove','up','down','tile','sticker'])$(id).disabled=!l;
- $('wingenabled').checked=S.wing.enabled;$('wingraise').disabled=!S.wing.enabled;$('wingpick').disabled=!S.wing.enabled;$('wingraise').setAttribute('aria-pressed',S.wing.raised);$('wingraise').textContent=S.wing.raised?'降下尾翼':'升起尾翼';$('rimcolor').value=S.rimColor;
+ $('wingenabled').checked=S.wing.enabled;$('wingraise').disabled=!S.wing.enabled;$('wingpick').disabled=!S.wing.enabled;$('wingraise').setAttribute('aria-pressed',S.wing.raised);$('wingraise').textContent=S.wing.raised?'降下尾翼':'升起尾翼';rimUI();
  for(const elm of document.querySelectorAll('[data-face="wing"],#lside option[value="wing"]'))elm.hidden=elm.disabled=!S.wing.enabled;
  $('model').value=S.model;$('modelstate').textContent=MODELS[S.model].label+' · '+S.dims.height+' mm · 贴膜模拟';
  $('cut').disabled=!l||!!l.cutting;$('uncut').disabled=!l||!originals.has(l)||!!l.cutting;
@@ -4414,17 +4471,37 @@ for(const k of ['name','side','x','y','w','h','rotation','opacity','flip','locke
  else if(['flip','locked','visible'].includes(k))l[k]=e.target.checked;
  else if(Number.isFinite(+v)&&v!==''){const old=l[k],ratio=l.w/l.h;l[k]=k==='opacity'?clamp(+v/100,.05,1):['w','h'].includes(k)?Math.round(clamp(+v,1,10000)):Math.round(+v);if($('ratio').checked){if(k==='w'&&l.w!==old)l.h=clamp(Math.round(l.w/ratio),1,10000);if(k==='h'&&l.h!==old)l.w=clamp(Math.round(l.h*ratio),1,10000)}}update()}
 }
-$('paint').oninput=e=>{S.color=e.target.value;redraw()};
+$('paint').oninput=e=>{S.color=e.target.value;rimUI();redraw()};
 for(const k of Object.keys(D0))$('d'+k).onchange=e=>{let v=Math.round(+e.target.value),min=+e.target.min,max=+e.target.max;if(v>=min&&v<=max&&(k==='wheelbase'?v<S.dims.length:k==='length'?v>S.dims.wheelbase:true))S.dims[k]=v;else say('尺寸无效：需在允许范围内，且轴距小于车长。');update()};
 function lightingUI(){ $('lightmode').value=S.lighting;$('brightness').value=S.brightness;$('brightnessvalue').textContent=S.brightness+'%';$('lightingtag').textContent=LIGHTS[S.lighting] }
 $('lightmode').onchange=e=>{S.lighting=e.target.value;lightingUI();redraw()};
 $('brightness').oninput=e=>{S.brightness=+e.target.value;lightingUI();redraw()};
-$('model').onchange=e=>{S.model=e.target.value;S.wing.enabled=S.model==='max'||S.wing.enabled;S.dims={...D0,height:MODELS[S.model].height};S.modelLabel=MODELS[S.model].label;update();say('已切换 '+S.modelLabel+'，贴纸尺寸和位置保留。')};
+$('model').onchange=e=>{S.model=e.target.value;if(!S.rimStyle.startsWith('n-'))S.rimStyle=S.model==='max'?'sport19':'aero19';S.wing.enabled=S.model==='max'||S.wing.enabled;S.dims={...D0,height:MODELS[S.model].height};S.modelLabel=MODELS[S.model].label;update();say('已切换 '+S.modelLabel+'，贴纸尺寸和位置保留。')};
 $('wingenabled').onchange=e=>{S.wing.enabled=e.target.checked;if(!S.wing.enabled){S.wing.raised=false;if(side==='wing')side='rear';if(curr()?.side==='wing')S.selected=null}update()};
 $('wingraise').onclick=()=>{S.wing.raised=!S.wing.raised;update()};
 $('wingpick').onclick=()=>{side='wing';const l=S.layers.findLast(l=>l.side==='wing'&&l.visible!==false);S.selected=l?.id||null;yaw=-Math.PI/2;pitch=.57;zoom=1.35;setMode('stick');update();say(l?'拖动尾翼贴纸，或在下面的尾翼单件图精确定位。':'点「选图贴到车身」给尾翼单独加图。')};
-$('rimcolor').oninput=e=>{S.rimColor=e.target.value;$('rimpreset').value='';redraw()};
-$('rimpreset').onchange=e=>{if(e.target.value)S.rimColor=e.target.value;update()};
+const rims=window.WrapRimStyles;
+const defaultRim=model=>model==='max'?'sport19':'aero19';
+const currentRimColor=()=>S.rimColor||rims[S.rimStyle].stock;
+for(const [isNew,label] of [[false,'第一代 SU7'],[true,'新一代 SU7（仅外观模拟）']]){
+ const group=document.createElement('optgroup');group.label=label;
+ for(const [k,style] of Object.entries(rims)){if(k.startsWith('n-')!==isNew)continue;group.append(new Option(style.name,k))}
+ $('rimstyle').append(group)
+}
+let rimSig='';
+function rimUI(){
+ const rim=rims[S.rimStyle], color=currentRimColor(),key=[S.rimStyle,color,S.color,S.model,S.rimColor].join();
+ if(key===rimSig)return;rimSig=key;
+ $('rimstyle').value=S.rimStyle;$('rimcolor').value=color;
+ $('rimpreset').value=S.rimColor?([...$('rimpreset').options].some(o=>o.value===S.rimColor)?S.rimColor:''):'stock';
+ const upcoming=S.rimStyle.startsWith('n-');
+ $('rimspec').textContent=upcoming?(rim.note?rim.note+' · ':'')+'官网款式视觉模拟；套用到首代不代表可装车。':
+  (S.model==='pro'&&S.rimStyle==='plum20'?'前后 245/40 R20（首代 Pro）':rim.spec)+(S.model==='pro'&&['sport19','sport21'].includes(S.rimStyle)?' · 此款非首代 Pro 原厂选配':'')+' · 造型近似，不作改装规格';
+ const c=$('rimmini').getContext('2d');c.clearRect(0,0,120,120);c.save();c.translate(60,60);WrapRimFace(c,54,S.rimStyle,color,S.color);c.restore();
+}
+$('rimstyle').onchange=e=>{if(Object.hasOwn(rims,e.target.value)){S.rimStyle=e.target.value;update()}};
+$('rimcolor').oninput=e=>{S.rimColor=e.target.value;rimUI();redraw()};
+$('rimpreset').onchange=e=>{if(e.target.value){S.rimColor=e.target.value==='stock'?null:e.target.value;update()}else $('rimcolor').focus()};
 const wingInputs=['width','depth'];
 for(const k of wingInputs)$('wing'+k).onchange=()=>{
  const vals=wingInputs.map(k=>$('wing'+k)).map(el=>el.value!==''&&el.checkValidity()?Math.round(+el.value):0);
@@ -4439,14 +4516,68 @@ for(const [id,inc] of [['up',1],['down',-1]])$(id).onclick=()=>{const i=S.layers
 $('center').onclick=()=>{const l=curr();if(!l||l.locked)return;const [W,H]=shape(l.side);l.x=Math.round(W/2);l.y=Math.round(H*(l.side==='left'||l.side==='right'?.63:.5));update()};
 const point=e=>{const b=canvas.getBoundingClientRect(),m=planMap;return [((e.clientX-b.left)*canvas.width/b.width-m.pad)/m.scale,((e.clientY-b.top)*canvas.height/b.height-m.pad)/m.scale]};
 function hit(l,x,y){const a=-l.rotation*Math.PI/180,dx=x-l.x,dy=y-l.y;return Math.abs(Math.cos(a)*dx-Math.sin(a)*dy)<=l.w/2&&Math.abs(Math.sin(a)*dx+Math.cos(a)*dy)<=l.h/2}
-let dragging=null;
-canvas.onpointerdown=e=>{const [x,y]=point(e);const l=[...S.layers].reverse().find(l=>l.side===side&&l.visible!==false&&hit(l,x,y));if(!l)return;S.selected=l.id;if(!l.locked){dragging={l,dx:x-l.x,dy:y-l.y};canvas.setPointerCapture(e.pointerId)}update()};
-canvas.onpointermove=e=>{if(!dragging)return;const [x,y]=point(e),[W,H]=shape(side),l=dragging.l;const step=$('snap').checked?10:1;l.x=Math.round(clamp(x-dragging.dx,-W/2,W*1.5)/step)*step;l.y=Math.round(clamp(y-dragging.dy,-H/2,H*1.5)/step)*step;$('lx').value=l.x;$('ly').value=l.y;redraw()};canvas.onpointerup=canvas.onpointercancel=()=>{if(dragging){dragging=null;flatKey='';update()}};
+const view=$('planview'), flat={z:1,x:0,y:0}, FLAT_MAX=4;
+let dragging=null, pan=null, panMode=false, viewFace=side;
+function drawFlatViewport(){
+ const w=view.clientWidth,h=view.clientHeight;
+ flat.x=clamp(flat.x,w*(1-flat.z),0); flat.y=clamp(flat.y,h*(1-flat.z),0);
+ canvas.style.transform=`translate(${flat.x}px,${flat.y}px) scale(${flat.z})`;
+ $('pzvalue').textContent=Math.round(flat.z*100)+'%';
+ $('pzout').disabled=$('pzreset').disabled=$('ppan').disabled=flat.z<=1;
+ $('pzin').disabled=flat.z>=FLAT_MAX;
+ if(flat.z===1)panMode=false;
+ $('ppan').setAttribute('aria-pressed',String(panMode));view.dataset.pan=String(panMode);
+}
+function resetFlat(){Object.assign(flat,{z:1,x:0,y:0});drawFlatViewport()}
+function local(e){const r=view.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]}
+function flatZoom(z,x=view.clientWidth/2,y=view.clientHeight/2,base=flat,ax=x,ay=y){
+ z=clamp(z,1,FLAT_MAX);const ratio=z/base.z;
+ Object.assign(flat,{z,x:x-(ax-base.x)*ratio,y:y-(ay-base.y)*ratio});drawFlatViewport()
+}
+$('pzin').onclick=()=>flatZoom(flat.z*1.25);$('pzout').onclick=()=>flatZoom(flat.z/1.25);$('pzreset').onclick=resetFlat;
+$('ppan').onclick=()=>{panMode=!panMode;drawFlatViewport()};
+view.addEventListener('wheel',e=>{if(!e.ctrlKey&&!e.metaKey)return;e.preventDefault();flatZoom(flat.z*Math.exp(-wheelDelta(e)*.002),...local(e))},{passive:false});
+canvas.onpointerdown=e=>{
+ if(e.button!==0||dragging||pan||!planMap)return;
+ const [x,y]=point(e);const l=!panMode&&[...S.layers].reverse().find(l=>l.side===side&&l.visible!==false&&hit(l,x,y));
+ if(l){S.selected=l.id;if(!l.locked)dragging={id:e.pointerId,l,dx:x-l.x,dy:y-l.y};update()}
+ else if(flat.z>1){pan={id:e.pointerId,sx:e.clientX,sy:e.clientY,x:flat.x,y:flat.y};view.dataset.moving='true'}
+ if(dragging||pan)canvas.setPointerCapture(e.pointerId);
+};
+canvas.onpointermove=e=>{
+ if(pan?.id===e.pointerId){flat.x=pan.x+e.clientX-pan.sx;flat.y=pan.y+e.clientY-pan.sy;drawFlatViewport();return}
+ if(dragging?.id!==e.pointerId)return;
+ const [x,y]=point(e),[W,H]=shape(side),l=dragging.l;const step=$('snap').checked?10:1;
+ l.x=Math.round(clamp(x-dragging.dx,-W/2,W*1.5)/step)*step;l.y=Math.round(clamp(y-dragging.dy,-H/2,H*1.5)/step)*step;$('lx').value=l.x;$('ly').value=l.y;redraw()
+};
+function stopFlat(){pan=null;view.dataset.moving='false';if(dragging){dragging=null;flatKey='';update()}}
+canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{if(dragging?.id===e.pointerId||pan?.id===e.pointerId)stopFlat()};
+function wheelDelta(e){return e.deltaY*(e.deltaMode===1?16:e.deltaMode===2?240:1)}
+// Capture the second touch before the single-pointer editor sees it. After a pinch, lift both fingers before a new drag.
+function pinchOn(el,start,move,cancel){
+ const touches=new Map();let active=false,ids=[],base=null;
+ const data=()=>{const [a,b]=ids.map(id=>touches.get(id));return {clientX:(a.clientX+b.clientX)/2,clientY:(a.clientY+b.clientY)/2,d:Math.max(10,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY))}};
+ const startPair=()=>{ids=[...touches.keys()].slice(0,2);base=ids.length===2?start(data()):null};
+ el.addEventListener('pointerdown',e=>{if(e.pointerType!=='touch')return;touches.set(e.pointerId,e);el.setPointerCapture(e.pointerId);
+  if(touches.size===2){active=true;cancel();startPair()}if(active)e.stopImmediatePropagation();
+ },true);
+ el.addEventListener('pointermove',e=>{if(!touches.has(e.pointerId))return;touches.set(e.pointerId,e);if(active){e.stopImmediatePropagation();if(base&&ids.includes(e.pointerId))move(base,data())}},true);
+ const end=e=>{if(!touches.delete(e.pointerId))return;if(active){e.stopImmediatePropagation();if(ids.includes(e.pointerId))startPair();if(!touches.size){active=false;base=null}}};
+ for(const evt of ['pointerup','pointercancel','lostpointercapture'])el.addEventListener(evt,end,true);
+}
+pinchOn(canvas,e=>({d:e.d,...flat,anchor:local(e)}),(b,e)=>{const [x,y]=local(e);flatZoom(b.z*e.d/b.d,x,y,b,...b.anchor)},stopFlat);
 window.addEventListener('keydown',e=>{if(/INPUT|SELECT|TEXTAREA|BUTTON/.test(e.target.tagName))return;const l=curr();if(!l||l.locked)return;const moves={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};if(moves[e.key]){e.preventDefault();let [x,y]=moves[e.key],n=e.shiftKey?10:1;l.x+=x*n;l.y+=y*n;update()}});
 const g=$('three');let gesture=null,mode='stick';
 function setMode(m){mode=m;g.dataset.mode=m;$('stickmode').setAttribute('aria-pressed',m==='stick');$('orbitmode').setAttribute('aria-pressed',m==='orbit')}
 $('stickmode').onclick=()=>setMode('stick');$('orbitmode').onclick=()=>setMode('orbit');setMode(mode);
-for(const [id,f] of [['zin',1.16],['zout',1/1.16]])$(id).onclick=()=>{zoom=clamp(zoom*f,.48,2.5);redraw()};
+function renderZoom3D(){
+ $('zvalue').textContent=Math.round(zoom*100)+'%';
+ $('zin').disabled=!car||zoom>=2.5;$('zout').disabled=!car||zoom<=.48;$('zreset').disabled=!car||zoom===1;
+}
+function zoom3D(z,fast=false){if(car){zoom=clamp(z,.48,2.5);if(fast){zoomActive=true;clearTimeout(zoomTimer);zoomTimer=setTimeout(()=>{zoomActive=false;redraw()},145)}renderZoom3D();redraw()}}
+for(const [id,f] of [['zin',1.25],['zout',1/1.25]])$(id).onclick=()=>zoom3D(zoom*f);
+$('zreset').onclick=()=>zoom3D(1);
+pinchOn(g,e=>({d:e.d,z:zoom}),(b,e)=>zoom3D(b.z*e.d/b.d,true),()=>{if(gesture?.type==='stick'){gesture=null;flatKey='';update()}else gesture=null});
 function place3d(l,p,dx=0,dy=0){const [W,H]=shape(p.side),step=$('snap').checked?10:1;l.side=p.side;l.x=Math.round(clamp(p.x-dx,0,W)/step)*step;l.y=Math.round(clamp(p.y-dy,0,H)/step)*step;side=l.side;$('lx').value=l.x;$('ly').value=l.y;$('lside').value=l.side;redraw()}
 g.onpointerdown=e=>{
  if(!car||gesture||e.button!==0)return;
@@ -4457,7 +4588,7 @@ g.onpointerdown=e=>{
      S.selected=l.id;
      if(l.locked){say('这张贴纸已锁定。先取消锁定位置。');update();return}
      gesture={type:'stick',id:e.pointerId,l,dx:visible?p.x-l.x:0,dy:visible?p.y-l.y:0,face:p.side};
-     if(!visible)place3d(l,p);else side=l.side;
+     if(!visible&&e.pointerType==='touch')gesture.pending=p;else if(!visible)place3d(l,p);else side=l.side;
      update();
    }else {say('先选图，再拖到车漆区域。');return}
  }else gesture={type:'orbit',id:e.pointerId,x:e.clientX,y:e.clientY,yaw,pitch};
@@ -4468,10 +4599,10 @@ g.onpointermove=e=>{
  if(gesture.type==='orbit'){yaw=gesture.yaw-(e.clientX-gesture.x)*.009;pitch=clamp(gesture.pitch+(e.clientY-gesture.y)*.008,-.07,1.56);redraw();return}
  const p=car?.pick(e.clientX,e.clientY,gesture.face);if(!p)return;
  if(p.side!==gesture.face){gesture.dx=gesture.dy=0;gesture.face=p.side}
- place3d(gesture.l,p,gesture.dx,gesture.dy);
+ gesture.pending=null;place3d(gesture.l,p,gesture.dx,gesture.dy);
 };
-g.onpointerup=g.onpointercancel=g.onlostpointercapture=e=>{if(gesture&&gesture.id===e.pointerId){const was=gesture;gesture=null;if(was.type==='stick'){flatKey='';update()}}};
-g.addEventListener('wheel',e=>{e.preventDefault();zoom=clamp(zoom*Math.exp(-e.deltaY*.001),.48,2.5);redraw()},{passive:false});
+g.onpointerup=g.onpointercancel=g.onlostpointercapture=e=>{if(gesture&&gesture.id===e.pointerId){const was=gesture;gesture=null;if(was.type==='stick'){if(was.pending&&e.type==='pointerup')place3d(was.l,was.pending);flatKey='';update()}else redraw()}};
+g.addEventListener('wheel',e=>{if(!car)return;e.preventDefault();zoom3D(zoom*Math.exp(-wheelDelta(e)*.001),true)},{passive:false});
 g.ondragover=e=>{if(e.dataTransfer.types.includes('Files')){e.preventDefault();e.dataTransfer.dropEffect='copy';if(car)g.classList.add('drop-ready')}};
 g.ondragleave=()=>g.classList.remove('drop-ready');
 g.ondrop=async e=>{e.preventDefault();g.classList.remove('drop-ready');if(!e.dataTransfer.files.length)return;const p=car?.pick(e.clientX,e.clientY);if(!p){say('请把图片文件拖到车漆区域，或点「选图贴到车身」。');return}
@@ -4525,7 +4656,7 @@ $('project').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{
  if(f.size>65*1024*1024)throw Error('项目文件超过 65 MB');const p=JSON.parse(await f.text());if(p.version!==1||!Array.isArray(p.layers)||p.layers.length>16||!/^#[a-f0-9]{6}$/i.test(p.color))throw Error('项目格式无效');
  const d={};for(const k of Object.keys(D0)){const x=+p.dims?.[k];if(!Number.isFinite(x)||x<+$('d'+k).min||x>+$('d'+k).max)throw Error('车型尺寸无效');d[k]=x}if(d.wheelbase>=d.length)throw Error('轴距必须小于车长');
  const next=[];for(const l of p.layers){if(!faces[l.side]||typeof l.name!=='string'||typeof l.src!=='string'||!mask.test(l.src)||l.src.length>20_500_000||!['x','y','w','h','rotation','opacity'].every(k=>Number.isFinite(l[k]))||l.w<1||l.w>10000||l.h<1||l.h>10000||l.opacity<.05||l.opacity>1)throw Error('图层数据无效');const img=await loadImg(l.src);if(img.naturalWidth*img.naturalHeight>36e6)throw Error('图片像素过大');next.push({...l,name:l.name.slice(0,48),id:newId(),img})}
- const model=p.model==='max'?'max':'pro',wr=p.wing||{},wn=Number.isFinite(wr.width)&&wr.width>=300&&wr.width<=1900&&Number.isFinite(wr.depth)&&wr.depth>=45&&wr.depth<=600,wing={...WING0,...(wn?{width:wr.width,depth:wr.depth,measured:!!wr.measured}:{}),enabled:!!wr.enabled||next.some(l=>l.side==='wing'),raised:!!wr.raised},rimColor=/^#[a-f0-9]{6}$/i.test(p.rimColor)?p.rimColor:'#b1bac4';$('wingwidth').value=wing.measured?wing.width:'';$('wingdepth').value=wing.measured?wing.depth:'';S={...S,lighting:Object.hasOwn(LIGHTS,p.lighting)?p.lighting:'studio',brightness:Number.isFinite(p.brightness)?clamp(p.brightness,40,165):100,wing,rimColor,model,modelLabel:MODELS[model].label,dims:d,color:p.color,layers:next,selected:next.at(-1)?.id||null};side=next.at(-1)?.side||'left';lightingUI();update();say('项目已载入。')
+ const model=p.model==='max'?'max':'pro',wr=p.wing||{},wn=Number.isFinite(wr.width)&&wr.width>=300&&wr.width<=1900&&Number.isFinite(wr.depth)&&wr.depth>=45&&wr.depth<=600,wing={...WING0,...(wn?{width:wr.width,depth:wr.depth,measured:!!wr.measured}:{}),enabled:!!wr.enabled||next.some(l=>l.side==='wing'),raised:!!wr.raised},rimColor=/^#[a-f0-9]{6}$/i.test(p.rimColor)?p.rimColor:null,rimStyle=Object.hasOwn(rims,p.rimStyle)?p.rimStyle:defaultRim(model);$('wingwidth').value=wing.measured?wing.width:'';$('wingdepth').value=wing.measured?wing.depth:'';S={...S,lighting:Object.hasOwn(LIGHTS,p.lighting)?p.lighting:'studio',brightness:Number.isFinite(p.brightness)?clamp(p.brightness,40,165):100,wing,rimColor,rimStyle,model,modelLabel:MODELS[model].label,dims:d,color:p.color,layers:next,selected:next.at(-1)?.id||null};side=next.at(-1)?.side||'left';lightingUI();update();say('项目已载入。')
  }catch(err){say('导入失败，当前设计保留：'+err.message)}finally{e.target.value=''}};
 function demoArt(kind){let c=document.createElement('canvas');c.width=900;c.height=460;let x=c.getContext('2d');x.fillStyle=kind?'#304cb9':'#222848';x.beginPath();x.moveTo(22,388);x.lineTo(715,41);x.lineTo(896,46);x.lineTo(566,419);x.closePath();x.fill();x.fillStyle='#a88bf7';x.beginPath();x.moveTo(5,324);x.lineTo(506,54);x.lineTo(743,45);x.lineTo(354,394);x.closePath();x.fill();x.fillStyle='#e3ff8a';x.beginPath();x.moveTo(692,74);x.lineTo(752,74);x.lineTo(481,410);x.lineTo(417,410);x.closePath();x.fill();x.strokeStyle='#ffedfc';x.lineWidth=7;x.beginPath();x.arc(538,190,124,-1.2,2.6);x.stroke();x.fillStyle='#fff';x.font='bold 98px system-ui';x.fillText(kind?'SIDE 02':'MOON 01',111,265);x.fillStyle='#e3ff8a';x.font='bold 24px monospace';x.fillText('SYNTHETIC SAMPLE / SIDE PROFILE',110,305);return c.toDataURL('image/png')}
 $('demo').onclick=async()=>{if(S.layers.length&& !confirm('保留当前设计，并增加两张演示贴图？'))return;if(S.layers.length>14){say('最多 16 个图层。');return}await add(demoArt(0),'演示 · 月影',{side:'left',x:2370,y:943,w:1820,h:575});if(S.layers.length<16)await add(demoArt(1),'演示 · 车头线条',{side:'top',x:1045,y:1000,w:1130,h:590});S.selected=S.layers.at(-2)?.id||S.layers.at(-1).id;side='left';update();say('已加入两张演示图，不代表真实商品或原车模板。')};
@@ -4542,6 +4673,7 @@ if(car)(async()=>{
 })();
 for(const [key,uri] of Object.entries(window.WrappedPlanFallback||{})){const image=new Image();image.onload=()=>{flatFallback[key]=image;flatKey='';redraw()};image.src=uri}
 new ResizeObserver(redraw).observe(g.parentElement);
+new ResizeObserver(drawFlatViewport).observe(view);
 WrapPrint.init({getState:()=>S,renderPlan,shape});
 for(const [id,m] of [['pack','pack'],['overview','overview'],['tile','tile'],['download','download'],['sticker','sticker'],['csv','csv']])$(id).onclick=()=>{try{WrapPrint[m]()}catch(e){say(e.message||'导出失败');console.error(e)}};
 update();
