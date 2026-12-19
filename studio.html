@@ -3990,8 +3990,8 @@ diffuseColor.rgb=decalOver(diffuseColor.rgb, pp.x>=0.0?texture2D(wrap3,vec2(Z,Y)
     try {this.paint.color.set(color||'#83a9c1');this.doorPaint?.color.copy(this.paint.color)}catch(_){}
     const film=window.WrapBase.clean(coat), slots=this.uniforms;
     slots.coatMode.value=film.on?(film.mode==='solid'?1:{long:2,vert:3,diag:4}[film.dir]):0;
-    slots.coatA.value.set(film.a,this.T.SRGBColorSpace).convertLinearToSRGB();
-    slots.coatB.value.set(film.b,this.T.SRGBColorSpace).convertLinearToSRGB();
+    slots.coatA.value.set(film.a).convertLinearToSRGB();
+    slots.coatB.value.set(film.b).convertLinearToSRGB();
     const wingTint=film.on?window.WrapBase.mix(film.a,film.b,film.mode==='solid'?0:film.dir==='long'?.94:film.dir==='vert'?.16:.55):color;
     this.wingBase.color.copy(this.paint.color);if(film.on)this.wingBase.color.set(wingTint);
     this.setWrapRims?.(rimStyle,rimColor,color);
